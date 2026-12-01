@@ -1024,6 +1024,38 @@ enum DriverMobilityOfferDtoServiceType {
   }
 }
 
+// P1 (gamification mission, 2026-12-01): mirrors noki-api's
+// `mobilityPaymentMethods` exactly -- chosen by the customer at request time,
+// carried on DriverMobilityOfferDto so the offer screen can show it honestly
+// before the driver accepts.
+enum DriverMobilityOfferDtoPaymentMethod {
+  cash,
+  mobileMoney,
+  unknown;
+
+  static DriverMobilityOfferDtoPaymentMethod fromJson(String value) {
+    switch (value) {
+      case "CASH":
+        return DriverMobilityOfferDtoPaymentMethod.cash;
+      case "MOBILE_MONEY":
+        return DriverMobilityOfferDtoPaymentMethod.mobileMoney;
+      default:
+        return DriverMobilityOfferDtoPaymentMethod.unknown;
+    }
+  }
+
+  String toJson() {
+    switch (this) {
+      case DriverMobilityOfferDtoPaymentMethod.cash:
+        return "CASH";
+      case DriverMobilityOfferDtoPaymentMethod.mobileMoney:
+        return "MOBILE_MONEY";
+      case DriverMobilityOfferDtoPaymentMethod.unknown:
+        return "CASH";
+    }
+  }
+}
+
 enum DriverVehicleDtoAllowedServiceTypes {
   taxi,
   taxiMoto,
@@ -2924,7 +2956,11 @@ class DriverMobilityOfferDto {
     this.estimatedFare,
     this.estimatedRoadDistanceKm,
     this.geodesicDistanceKm,
+    this.estimatedDurationMinutes,
     this.cargoSummary,
+    required this.paymentMethod,
+    this.driverNetAmount,
+    this.platformCommissionAmount,
     required this.offeredAt,
     required this.expiresAt,
   });
@@ -2945,7 +2981,13 @@ class DriverMobilityOfferDto {
   final DriverWorkMoneySummaryDto? estimatedFare;
   final num? estimatedRoadDistanceKm;
   final num? geodesicDistanceKm;
+  final num? estimatedDurationMinutes;
   final DriverCargoSummaryDto? cargoSummary;
+  final DriverMobilityOfferDtoPaymentMethod paymentMethod;
+  // Both null when no approved FeeRule exists yet for this service/country --
+  // never a guessed rate (see noki-api's previewDriverAmountForFare).
+  final String? driverNetAmount;
+  final String? platformCommissionAmount;
   final String offeredAt;
   final String expiresAt;
 
@@ -2967,7 +3009,11 @@ class DriverMobilityOfferDto {
       estimatedFare: json["estimatedFare"] == null ? null : DriverWorkMoneySummaryDto.fromJson(json["estimatedFare"] as Map<String, dynamic>),
       estimatedRoadDistanceKm: (json["estimatedRoadDistanceKm"] as num?),
       geodesicDistanceKm: (json["geodesicDistanceKm"] as num?),
+      estimatedDurationMinutes: (json["estimatedDurationMinutes"] as num?),
       cargoSummary: json["cargoSummary"] == null ? null : DriverCargoSummaryDto.fromJson(json["cargoSummary"] as Map<String, dynamic>),
+      paymentMethod: DriverMobilityOfferDtoPaymentMethod.fromJson(json["paymentMethod"] as String),
+      driverNetAmount: json["driverNetAmount"] as String?,
+      platformCommissionAmount: json["platformCommissionAmount"] as String?,
       offeredAt: json["offeredAt"] as String,
       expiresAt: json["expiresAt"] as String,
     );
@@ -2991,7 +3037,11 @@ class DriverMobilityOfferDto {
       "estimatedFare": ?estimatedFare?.toJson(),
       "estimatedRoadDistanceKm": ?estimatedRoadDistanceKm,
       "geodesicDistanceKm": ?geodesicDistanceKm,
+      "estimatedDurationMinutes": ?estimatedDurationMinutes,
       "cargoSummary": ?cargoSummary?.toJson(),
+      "paymentMethod": paymentMethod.toJson(),
+      "driverNetAmount": ?driverNetAmount,
+      "platformCommissionAmount": ?platformCommissionAmount,
       "offeredAt": offeredAt,
       "expiresAt": expiresAt,
     };

@@ -572,6 +572,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mobilityAcceptOfferCta => 'Accepter l\'offre';
 
   @override
+  String get mobilityOfferExpiresInLabel => 'Expire dans';
+
+  @override
+  String get mobilityOfferExpiredLabel => 'Offre expirée';
+
+  @override
+  String get mobilityDriverNetLabel => 'Votre gain';
+
+  @override
+  String get mobilityCommissionLabel => 'Commission NOKI';
+
+  @override
+  String get mobilityDistanceToPickupLabel => 'Distance jusqu\'au client';
+
+  @override
+  String get mobilityTripDistanceLabel => 'Distance du trajet';
+
+  @override
+  String get mobilityEtaLabel => 'Durée estimée';
+
+  @override
+  String get mobilityPaymentMethodLabel => 'Mode de paiement';
+
+  @override
+  String get mobilityPaymentMethodCash => 'Espèces';
+
+  @override
+  String get mobilityPaymentMethodMobileMoney => 'Mobile Money';
+
+  @override
+  String get mobilityRefuseOfferCta => 'Refuser';
+
+  @override
+  String get mobilityOfferDeclineConfirmTitle => 'Refuser cette course ?';
+
+  @override
+  String get mobilityOfferDeclineConfirmBody =>
+      'Vous ne serez jamais pénalisé pour avoir refusé une course dangereuse ou inadaptée.';
+
+  @override
+  String get mobilityOfferDeclineConfirmCta => 'Oui, refuser';
+
+  @override
   String get mobilityRideDetailTitle => 'Course';
 
   @override
@@ -662,6 +705,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsCancel => 'Annuler';
+
+  @override
+  String get settingsAlertsTitle => 'Alertes de course';
+
+  @override
+  String get settingsVibrationToggle => 'Vibration pour une nouvelle course';
+
+  @override
+  String get settingsVoiceToggle => 'Annonce vocale pour une nouvelle course';
 
   @override
   String get profileIdentityEyebrow => 'Identité chauffeur';
@@ -985,6 +1037,99 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get navEarnings => 'Gains';
+
+  @override
+  String get navGoals => 'Objectifs';
+
+  @override
+  String get goalsTitle => 'Objectifs et progression';
+
+  @override
+  String get goalsLevelSectionTitle => 'Niveau';
+
+  @override
+  String get goalsMaxLevelReached => 'Niveau maximum atteint';
+
+  @override
+  String goalsRidesToNextLevelLabel(String count) {
+    return '$count courses jusqu\'au niveau suivant';
+  }
+
+  @override
+  String get goalsDailyGoalLabel => 'Objectif du jour';
+
+  @override
+  String get goalsWeeklyGoalLabel => 'Objectif de la semaine';
+
+  @override
+  String get goalsEarningsProgressLabel => 'Gains';
+
+  @override
+  String get goalsRidesProgressLabel => 'Courses';
+
+  @override
+  String get goalsNoGoalConfigured => 'Aucun objectif configuré pour le moment.';
+
+  @override
+  String get goalsBadgesSectionTitle => 'Badges et accomplissements';
+
+  @override
+  String get goalsNoBadgesYet =>
+      'Aucun badge obtenu pour le moment. Continuez à offrir un service de qualité !';
+
+  @override
+  String get badgePunctuality => 'Ponctualité';
+
+  @override
+  String get badgeSatisfaction => 'Satisfaction client';
+
+  @override
+  String get badgeResponsibleDriving => 'Conduite responsable';
+
+  @override
+  String get badgeReliability => 'Fiabilité';
+
+  @override
+  String get levelNewDriver => 'Nouveau chauffeur';
+
+  @override
+  String get levelBronze => 'Bronze';
+
+  @override
+  String get levelSilver => 'Argent';
+
+  @override
+  String get levelGold => 'Or';
+
+  @override
+  String get levelPlatinum => 'Platine';
+
+  @override
+  String get levelChampion => 'Champion NOKI';
+
+  @override
+  String get homeCockpitEarningsTodayLabel => 'Gains du jour';
+
+  @override
+  String get homeCockpitRidesTodayLabel => 'Courses terminées';
+
+  @override
+  String get homeCockpitBalanceLabel => 'Solde disponible';
+
+  @override
+  String get homeCockpitLastRideLabel => 'Dernière course';
+
+  @override
+  String get homeCockpitNoRideYetLabel => 'Aucune course encore';
+
+  @override
+  String get earningsTodayLabel => 'Aujourd\'hui';
+
+  @override
+  String get earningsWeekLabel => 'Cette semaine';
+
+  @override
+  String get earningsMonthLabel => 'Ce mois';
 
   @override
   String get earningsTitle => 'Gains et portefeuille';

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:noki_driver_app/core/api/driver_api_client.dart';
 import 'package:noki_driver_app/core/api/finance/driver_finance_models.dart';
+import 'package:noki_driver_app/core/api/generated/driver_gamification_models.generated.dart';
 import 'package:noki_driver_app/core/api/generated/driver_models.generated.dart';
 import 'package:noki_driver_app/core/api/mfa/mfa_models.dart';
 import 'package:noki_driver_app/core/api/profile/driver_avatar_models.dart';
@@ -123,6 +124,11 @@ class FakeDriverApiClient implements DriverApiClient {
   MobilityRideDetailDto? acceptMobilityOfferResponse;
   AppFailure? acceptMobilityOfferFailure;
   String? lastAcceptedOfferId;
+
+  MobilityRideOfferDto? declineMobilityOfferResponse;
+  AppFailure? declineMobilityOfferFailure;
+  String? lastDeclinedOfferId;
+  String? lastDeclineReason;
 
   MobilityRideDetailDto? transitionMobilityRideResponse;
   AppFailure? transitionMobilityRideFailure;
@@ -424,6 +430,29 @@ class FakeDriverApiClient implements DriverApiClient {
     lastAcceptedOfferId = offerId;
     if (acceptMobilityOfferFailure != null) throw acceptMobilityOfferFailure!;
     return acceptMobilityOfferResponse!;
+  }
+
+  @override
+  Future<MobilityRideOfferDto> declineMobilityOffer(
+    String offerId, {
+    String? reason,
+  }) async {
+    lastDeclinedOfferId = offerId;
+    lastDeclineReason = reason;
+    if (declineMobilityOfferFailure != null) throw declineMobilityOfferFailure!;
+    return declineMobilityOfferResponse!;
+  }
+
+  DriverGamificationSummaryDto? gamificationSummaryResponse;
+  AppFailure? gamificationSummaryFailure;
+
+  @override
+  Future<DriverGamificationSummaryDto> gamificationSummary({
+    required String organizationId,
+    required String countryCode,
+  }) async {
+    if (gamificationSummaryFailure != null) throw gamificationSummaryFailure!;
+    return gamificationSummaryResponse!;
   }
 
   @override

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/generated/driver_gamification_models.generated.dart';
 import '../../core/api/generated/driver_models.generated.dart';
 import '../../core/connectivity/offline_banner.dart';
 import '../../core/errors/app_failure.dart';
@@ -14,11 +15,14 @@ import '../../core/location/location_permission_state.dart';
 import '../../core/location/location_repository.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/ui/noki_finance.dart';
 import '../../core/ui/noki_ui.dart';
 import '../availability/availability_card.dart';
 import '../availability/availability_repository.dart';
 import '../delivery/delivery_mission_detail_screen.dart';
 import '../delivery/delivery_repository.dart';
+import '../earnings/earnings_providers.dart';
+import '../gamification/gamification_repository.dart';
 import '../map/map_chrome.dart';
 import '../map/map_point.dart';
 import '../map/map_view.dart';
@@ -168,6 +172,10 @@ class _HomeContent extends ConsumerWidget {
               organizationName: profile?.organizationName,
               countryCode: profile?.countryCode,
             ),
+            if (scope != null) ...[
+              const SizedBox(height: AppSpacing.lg),
+              _CockpitSummaryCard(scope: scope),
+            ],
             const SizedBox(height: AppSpacing.lg),
             _HomeMapCard(profile: profile, tileProvider: tileProvider),
             const SizedBox(height: AppSpacing.md),
@@ -194,6 +202,159 @@ class _HomeContent extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Cockpit summary strip (gamification mission, 2026-12-01): today's gains,
+/// completed rides, available balance and the active goal's progress, all
+/// in one glance, so the driver understands their situation in under five
+/// seconds. Every figure is read straight from the real Mobility/Finance/
+/// gamification APIs -- nothing is computed or guessed here.
+class _CockpitSummaryCard extends ConsumerWidget {
+  const _CockpitSummaryCard({required this.scope});
+
+  final DriverScope scope;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.nokiColors;
+    final asyncGamification = ref.watch(gamificationSummaryProvider(scope));
+    final asyncFinance = ref.watch(driverEarningsSnapshotProvider(scope));
+    final asyncHistory = ref.watch(mobilityRideHistoryProvider(scope));
+
+    final gamification = asyncGamification.valueOrNull;
+    final finance = asyncFinance.valueOrNull;
+    final historyItems = asyncHistory.valueOrNull;
+    final lastRide = (historyItems == null || historyItems.isEmpty)
+        ? null
+        : historyItems.first;
+
+    final dailyGoals = gamification?.goals
+        .where((goal) => goal.period == DriverGamificationGoalPeriod.daily)
+        .toList();
+    final dailyGoal = (dailyGoals == null || dailyGoals.isEmpty)
+        ? null
+        : dailyGoals.first;
+
+    return NokiSurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _CockpitMetric(
+                  label: l10n.homeCockpitEarningsTodayLabel,
+                  value: gamification == null
+                      ? '—'
+                      : formatNokiMoney(
+                          gamification.grossRevenueTodayAmount,
+                          currencyCode: gamification.currencyCode,
+                        ),
+                ),
+              ),
+              Expanded(
+                child: _CockpitMetric(
+                  label: l10n.homeCockpitRidesTodayLabel,
+                  value: gamification?.ridesCompletedToday.toString() ?? '—',
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              Expanded(
+                child: _CockpitMetric(
+                  label: l10n.homeCockpitBalanceLabel,
+                  value: finance == null
+                      ? '—'
+                      : formatNokiMoney(
+                          finance.summary.availableAmount,
+                          currencyCode: finance.summary.currencyCode,
+                        ),
+                  valueColor: colors.success,
+                ),
+              ),
+              Expanded(
+                child: _CockpitMetric(
+                  label: l10n.homeCockpitLastRideLabel,
+                  value: lastRide == null
+                      ? l10n.homeCockpitNoRideYetLabel
+                      : '${lastRide.fareAmount} ${lastRide.currencyCode}',
+                ),
+              ),
+            ],
+          ),
+          if (dailyGoal != null && dailyGoal.targetEarningsAmount != null) ...[
+            const SizedBox(height: AppSpacing.lg),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.goalsDailyGoalLabel,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelMedium?.copyWith(color: colors.textMuted),
+                ),
+                Text(
+                  '${formatNokiMoney(dailyGoal.progressEarningsAmount, currencyCode: dailyGoal.currencyCode)} / ${formatNokiMoney(dailyGoal.targetEarningsAmount!, currencyCode: dailyGoal.currencyCode)}',
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: LinearProgressIndicator(
+                value: switch (dailyGoal.earningsProgressRatio?.toDouble()) {
+                  null => null,
+                  final ratio when ratio > 1 => 1,
+                  final ratio when ratio < 0 => 0,
+                  final ratio => ratio,
+                },
+                minHeight: 8,
+                backgroundColor: colors.surfaceSubtle,
+                color: colors.actionPrimary,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _CockpitMetric extends StatelessWidget {
+  const _CockpitMetric({required this.label, required this.value, this.valueColor});
+
+  final String label;
+  final String value;
+  final Color? valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.nokiColors;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: Theme.of(
+            context,
+          ).textTheme.labelSmall?.copyWith(color: colors.textMuted),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: valueColor ?? colors.textPrimary,
+          ),
+        ),
+      ],
     );
   }
 }

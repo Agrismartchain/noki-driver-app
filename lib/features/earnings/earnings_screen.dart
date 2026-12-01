@@ -190,6 +190,8 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
+          _NetPaidByPeriodStrip(earnings: snapshot.earnings, l10n: l10n),
+          const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
               Expanded(
@@ -515,6 +517,84 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> {
         const SizedBox(height: AppSpacing.md),
       ],
     ];
+  }
+}
+
+/// Today/week/month breakdown (gamification mission, 2026-12-01). Sums only
+/// `direction == PAYABLE` items' real `settledAmount` -- i.e. what NOKI
+/// actually owes/paid the driver for Mobile Money rides and deliveries.
+/// Deliberately NOT a "total revenue" figure: a CASH ride never produces a
+/// PAYABLE row (the driver already holds that cash), so this never conflates
+/// cash already in hand with wallet-settled net pay -- the two amounts this
+/// screen's own `earnings-cod-callout`/COD notice above already keep apart.
+class _NetPaidByPeriodStrip extends StatelessWidget {
+  const _NetPaidByPeriodStrip({required this.earnings, required this.l10n});
+
+  final List<DriverEarningItemDto> earnings;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final todayStart = DateTime(now.year, now.month, now.day);
+    final weekStart = todayStart.subtract(Duration(days: now.weekday - 1));
+    final monthStart = DateTime(now.year, now.month, 1);
+
+    var today = 0.0;
+    var week = 0.0;
+    var month = 0.0;
+    String currencyCode = '';
+
+    for (final item in earnings) {
+      if (item.direction != 'PAYABLE') continue;
+      final createdAt = DateTime.tryParse(item.createdAt)?.toLocal();
+      if (createdAt == null) continue;
+      final amount = double.tryParse(item.settledAmount) ?? 0;
+      if (currencyCode.isEmpty) currencyCode = item.currencyCode;
+      if (!createdAt.isBefore(monthStart)) month += amount;
+      if (!createdAt.isBefore(weekStart)) week += amount;
+      if (!createdAt.isBefore(todayStart)) today += amount;
+    }
+
+    return Row(
+      children: [
+        Expanded(
+          child: _BalanceStatCard(
+            cardKey: const Key('earnings-today-card'),
+            label: l10n.earningsTodayLabel,
+            amount: formatNokiMoney(
+              today.toStringAsFixed(2),
+              currencyCode: currencyCode,
+            ),
+            tone: NokiBadgeTone.success,
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: _BalanceStatCard(
+            cardKey: const Key('earnings-week-card'),
+            label: l10n.earningsWeekLabel,
+            amount: formatNokiMoney(
+              week.toStringAsFixed(2),
+              currencyCode: currencyCode,
+            ),
+            tone: NokiBadgeTone.success,
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: _BalanceStatCard(
+            cardKey: const Key('earnings-month-card'),
+            label: l10n.earningsMonthLabel,
+            amount: formatNokiMoney(
+              month.toStringAsFixed(2),
+              currencyCode: currencyCode,
+            ),
+            tone: NokiBadgeTone.success,
+          ),
+        ),
+      ],
+    );
   }
 }
 

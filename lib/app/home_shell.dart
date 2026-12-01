@@ -12,14 +12,19 @@ import '../features/auth/auth_providers.dart';
 import '../features/driver_context/driver_context_repository.dart';
 import '../features/driver_context/home_screen.dart';
 import '../features/earnings/earnings_screen.dart';
+import '../features/gamification/goals_screen.dart';
 import '../features/mobility/mobility_offer_poller.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/work_feed/work_feed_screen.dart';
 
-/// Bottom-navigation shell for the four operational sections: Home, Work,
-/// Earnings and Profile. Uses standard (non-extended) Scaffold body layout so
-/// tab content always terminates cleanly above the navigation bar and system
-/// insets.
+/// Bottom-navigation shell for the five operational sections: Home, Work
+/// (Courses), Earnings (Gains), Goals (Objectifs) and Profile. Uses standard
+/// (non-extended) Scaffold body layout so tab content always terminates
+/// cleanly above the navigation bar and system insets.
+///
+/// Gamification mission (2026-12-01): adds the Goals tab without removing or
+/// renaming any existing destination's content -- Work still carries the
+/// full delivery + mobility work feed, Profile is still Settings.
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
@@ -84,6 +89,10 @@ class _HomeShellState extends ConsumerState<HomeShell>
         EarningsScreen(scope: scope)
       else
         const SizedBox.shrink(),
+      if (scope != null)
+        GoalsScreen(scope: scope)
+      else
+        const SizedBox.shrink(),
       const SettingsScreen(),
     ];
 
@@ -126,10 +135,17 @@ class _HomeShellState extends ConsumerState<HomeShell>
                 ),
                 _ShellDestination(
                   selected: _index == 3,
+                  icon: Icons.emoji_events_outlined,
+                  selectedIcon: Icons.emoji_events_rounded,
+                  label: l10n.navGoals,
+                  onTap: () => setState(() => _index = 3),
+                ),
+                _ShellDestination(
+                  selected: _index == 4,
                   icon: Icons.person_outline,
                   selectedIcon: Icons.person_rounded,
                   label: l10n.navProfile,
-                  onTap: () => setState(() => _index = 3),
+                  onTap: () => setState(() => _index = 4),
                 ),
               ],
             ),

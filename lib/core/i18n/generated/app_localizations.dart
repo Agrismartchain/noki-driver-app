@@ -1072,6 +1072,90 @@ abstract class AppLocalizations {
   /// **'Accept offer'**
   String get mobilityAcceptOfferCta;
 
+  /// No description provided for @mobilityOfferExpiresInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in'**
+  String get mobilityOfferExpiresInLabel;
+
+  /// No description provided for @mobilityOfferExpiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer expired'**
+  String get mobilityOfferExpiredLabel;
+
+  /// No description provided for @mobilityDriverNetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earning'**
+  String get mobilityDriverNetLabel;
+
+  /// No description provided for @mobilityCommissionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'NOKI commission'**
+  String get mobilityCommissionLabel;
+
+  /// No description provided for @mobilityDistanceToPickupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance to customer'**
+  String get mobilityDistanceToPickupLabel;
+
+  /// No description provided for @mobilityTripDistanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip distance'**
+  String get mobilityTripDistanceLabel;
+
+  /// No description provided for @mobilityEtaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated duration'**
+  String get mobilityEtaLabel;
+
+  /// No description provided for @mobilityPaymentMethodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get mobilityPaymentMethodLabel;
+
+  /// No description provided for @mobilityPaymentMethodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get mobilityPaymentMethodCash;
+
+  /// No description provided for @mobilityPaymentMethodMobileMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Money'**
+  String get mobilityPaymentMethodMobileMoney;
+
+  /// No description provided for @mobilityRefuseOfferCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get mobilityRefuseOfferCta;
+
+  /// No description provided for @mobilityOfferDeclineConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this ride?'**
+  String get mobilityOfferDeclineConfirmTitle;
+
+  /// No description provided for @mobilityOfferDeclineConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will never be penalized for declining an unsafe or unsuitable ride.'**
+  String get mobilityOfferDeclineConfirmBody;
+
+  /// No description provided for @mobilityOfferDeclineConfirmCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, decline'**
+  String get mobilityOfferDeclineConfirmCta;
+
   /// No description provided for @mobilityRideDetailTitle.
   ///
   /// In en, this message translates to:
@@ -1251,6 +1335,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get settingsCancel;
+
+  /// No description provided for @settingsAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride alerts'**
+  String get settingsAlertsTitle;
+
+  /// No description provided for @settingsVibrationToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate for a new ride'**
+  String get settingsVibrationToggle;
+
+  /// No description provided for @settingsVoiceToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice announcement for a new ride'**
+  String get settingsVoiceToggle;
 
   /// No description provided for @profileIdentityEyebrow.
   ///
@@ -1827,6 +1929,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Earnings'**
   String get navEarnings;
+
+  /// No description provided for @navGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get navGoals;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals and progress'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsLevelSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get goalsLevelSectionTitle;
+
+  /// No description provided for @goalsMaxLevelReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum level reached'**
+  String get goalsMaxLevelReached;
+
+  /// No description provided for @goalsRidesToNextLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rides to the next level'**
+  String goalsRidesToNextLevelLabel(String count);
+
+  /// No description provided for @goalsDailyGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s goal'**
+  String get goalsDailyGoalLabel;
+
+  /// No description provided for @goalsWeeklyGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s goal'**
+  String get goalsWeeklyGoalLabel;
+
+  /// No description provided for @goalsEarningsProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get goalsEarningsProgressLabel;
+
+  /// No description provided for @goalsRidesProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rides'**
+  String get goalsRidesProgressLabel;
+
+  /// No description provided for @goalsNoGoalConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'No goal configured yet.'**
+  String get goalsNoGoalConfigured;
+
+  /// No description provided for @goalsBadgesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges and achievements'**
+  String get goalsBadgesSectionTitle;
+
+  /// No description provided for @goalsNoBadgesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No badge earned yet. Keep up the great service!'**
+  String get goalsNoBadgesYet;
+
+  /// No description provided for @badgePunctuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Punctuality'**
+  String get badgePunctuality;
+
+  /// No description provided for @badgeSatisfaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer satisfaction'**
+  String get badgeSatisfaction;
+
+  /// No description provided for @badgeResponsibleDriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible driving'**
+  String get badgeResponsibleDriving;
+
+  /// No description provided for @badgeReliability.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliability'**
+  String get badgeReliability;
+
+  /// No description provided for @levelNewDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'New driver'**
+  String get levelNewDriver;
+
+  /// No description provided for @levelBronze.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get levelBronze;
+
+  /// No description provided for @levelSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get levelSilver;
+
+  /// No description provided for @levelGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get levelGold;
+
+  /// No description provided for @levelPlatinum.
+  ///
+  /// In en, this message translates to:
+  /// **'Platinum'**
+  String get levelPlatinum;
+
+  /// No description provided for @levelChampion.
+  ///
+  /// In en, this message translates to:
+  /// **'NOKI Champion'**
+  String get levelChampion;
+
+  /// No description provided for @homeCockpitEarningsTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s earnings'**
+  String get homeCockpitEarningsTodayLabel;
+
+  /// No description provided for @homeCockpitRidesTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed rides'**
+  String get homeCockpitRidesTodayLabel;
+
+  /// No description provided for @homeCockpitBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Available balance'**
+  String get homeCockpitBalanceLabel;
+
+  /// No description provided for @homeCockpitLastRideLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last ride'**
+  String get homeCockpitLastRideLabel;
+
+  /// No description provided for @homeCockpitNoRideYetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'No ride yet'**
+  String get homeCockpitNoRideYetLabel;
+
+  /// No description provided for @earningsTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get earningsTodayLabel;
+
+  /// No description provided for @earningsWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get earningsWeekLabel;
+
+  /// No description provided for @earningsMonthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get earningsMonthLabel;
 
   /// No description provided for @earningsTitle.
   ///

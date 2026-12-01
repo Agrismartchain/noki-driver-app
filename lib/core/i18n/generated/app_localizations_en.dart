@@ -568,6 +568,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobilityAcceptOfferCta => 'Accept offer';
 
   @override
+  String get mobilityOfferExpiresInLabel => 'Expires in';
+
+  @override
+  String get mobilityOfferExpiredLabel => 'Offer expired';
+
+  @override
+  String get mobilityDriverNetLabel => 'Your earning';
+
+  @override
+  String get mobilityCommissionLabel => 'NOKI commission';
+
+  @override
+  String get mobilityDistanceToPickupLabel => 'Distance to customer';
+
+  @override
+  String get mobilityTripDistanceLabel => 'Trip distance';
+
+  @override
+  String get mobilityEtaLabel => 'Estimated duration';
+
+  @override
+  String get mobilityPaymentMethodLabel => 'Payment method';
+
+  @override
+  String get mobilityPaymentMethodCash => 'Cash';
+
+  @override
+  String get mobilityPaymentMethodMobileMoney => 'Mobile Money';
+
+  @override
+  String get mobilityRefuseOfferCta => 'Decline';
+
+  @override
+  String get mobilityOfferDeclineConfirmTitle => 'Decline this ride?';
+
+  @override
+  String get mobilityOfferDeclineConfirmBody =>
+      'You will never be penalized for declining an unsafe or unsuitable ride.';
+
+  @override
+  String get mobilityOfferDeclineConfirmCta => 'Yes, decline';
+
+  @override
   String get mobilityRideDetailTitle => 'Ride';
 
   @override
@@ -658,6 +701,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCancel => 'Cancel';
+
+  @override
+  String get settingsAlertsTitle => 'Ride alerts';
+
+  @override
+  String get settingsVibrationToggle => 'Vibrate for a new ride';
+
+  @override
+  String get settingsVoiceToggle => 'Voice announcement for a new ride';
 
   @override
   String get profileIdentityEyebrow => 'Driver identity';
@@ -974,6 +1026,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navEarnings => 'Earnings';
+
+  @override
+  String get navGoals => 'Goals';
+
+  @override
+  String get goalsTitle => 'Goals and progress';
+
+  @override
+  String get goalsLevelSectionTitle => 'Level';
+
+  @override
+  String get goalsMaxLevelReached => 'Maximum level reached';
+
+  @override
+  String goalsRidesToNextLevelLabel(String count) {
+    return '$count rides to the next level';
+  }
+
+  @override
+  String get goalsDailyGoalLabel => 'Today\'s goal';
+
+  @override
+  String get goalsWeeklyGoalLabel => 'This week\'s goal';
+
+  @override
+  String get goalsEarningsProgressLabel => 'Earnings';
+
+  @override
+  String get goalsRidesProgressLabel => 'Rides';
+
+  @override
+  String get goalsNoGoalConfigured => 'No goal configured yet.';
+
+  @override
+  String get goalsBadgesSectionTitle => 'Badges and achievements';
+
+  @override
+  String get goalsNoBadgesYet => 'No badge earned yet. Keep up the great service!';
+
+  @override
+  String get badgePunctuality => 'Punctuality';
+
+  @override
+  String get badgeSatisfaction => 'Customer satisfaction';
+
+  @override
+  String get badgeResponsibleDriving => 'Responsible driving';
+
+  @override
+  String get badgeReliability => 'Reliability';
+
+  @override
+  String get levelNewDriver => 'New driver';
+
+  @override
+  String get levelBronze => 'Bronze';
+
+  @override
+  String get levelSilver => 'Silver';
+
+  @override
+  String get levelGold => 'Gold';
+
+  @override
+  String get levelPlatinum => 'Platinum';
+
+  @override
+  String get levelChampion => 'NOKI Champion';
+
+  @override
+  String get homeCockpitEarningsTodayLabel => 'Today\'s earnings';
+
+  @override
+  String get homeCockpitRidesTodayLabel => 'Completed rides';
+
+  @override
+  String get homeCockpitBalanceLabel => 'Available balance';
+
+  @override
+  String get homeCockpitLastRideLabel => 'Last ride';
+
+  @override
+  String get homeCockpitNoRideYetLabel => 'No ride yet';
+
+  @override
+  String get earningsTodayLabel => 'Today';
+
+  @override
+  String get earningsWeekLabel => 'This week';
+
+  @override
+  String get earningsMonthLabel => 'This month';
 
   @override
   String get earningsTitle => 'Earnings & wallet';

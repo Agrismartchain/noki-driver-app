@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api/generated/driver_models.generated.dart';
 import '../../core/connectivity/offline_banner.dart';
@@ -76,6 +77,13 @@ class _MobilityRideScreenState extends ConsumerState<MobilityRideScreen> {
             MobilityRideMapScreen(rideId: widget.rideId, scope: widget.scope),
       ),
     );
+  }
+
+  /// Gamification mission (2026-12-01): "Bouton d'appel" -- a direct,
+  /// one-tap call to the passenger, same `tel:` pattern already used by the
+  /// Delivery mission screens.
+  Future<void> _call(String phone) async {
+    await launchUrl(Uri(scheme: 'tel', path: phone));
   }
 
   @override
@@ -158,6 +166,34 @@ class _MobilityRideScreenState extends ConsumerState<MobilityRideScreen> {
               _StatusBadge(status: ride.status),
             ],
           ),
+          if (ride.passengerPhone != null &&
+              ride.passengerPhone!.trim().isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  children: [
+                    Icon(Icons.person_outline, color: colors.textMuted),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        ride.passengerName?.trim().isNotEmpty == true
+                            ? ride.passengerName!
+                            : l10n.missionSectionPickup,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
+                    IconButton.filled(
+                      icon: const Icon(Icons.call),
+                      tooltip: l10n.missionCallAction,
+                      onPressed: () => _call(ride.passengerPhone!),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: AppSpacing.lg),
           Card(
             child: Padding(

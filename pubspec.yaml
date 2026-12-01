@@ -57,6 +57,13 @@ dependencies:
   # overlapping permission plugins for the same capability.
   geolocator: ^13.0.2
 
+  # On-device text-to-speech for the ride-offer voice announcement
+  # (gamification mission, 2026-12-01: "notification vocale d'une nouvelle
+  # course", "lecture du montant proposé"). Uses each platform's built-in TTS
+  # engine (Android TextToSpeech / iOS AVSpeechSynthesizer) -- no audio or
+  # text is ever sent to an external provider.
+  flutter_tts: ^4.2.0
+
   # QR camera scanning (DRIVER-APP-04) - MLKit-based, actively maintained;
   # the modern replacement for the now-unmaintained qr_code_scanner. Camera
   # permission is requested only when the scanner screen opens, never at

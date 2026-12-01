@@ -77,6 +77,9 @@ class MobilityRepository {
   Future<MobilityRideDetailDto> acceptOffer(String offerId) =>
       _client.acceptMobilityOffer(offerId);
 
+  Future<MobilityRideOfferDto> declineOffer(String offerId, {String? reason}) =>
+      _client.declineMobilityOffer(offerId, reason: reason);
+
   Future<MobilityRideDetailDto> transitionRide(
     String rideId,
     TransitionMobilityRideDtoStatus status,

@@ -561,6 +561,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobilityAcceptOfferCta => 'قبول العرض';
 
   @override
+  String get mobilityOfferExpiresInLabel => 'تنتهي خلال';
+
+  @override
+  String get mobilityOfferExpiredLabel => 'انتهى العرض';
+
+  @override
+  String get mobilityDriverNetLabel => 'أرباحك';
+
+  @override
+  String get mobilityCommissionLabel => 'عمولة NOKI';
+
+  @override
+  String get mobilityDistanceToPickupLabel => 'المسافة إلى العميل';
+
+  @override
+  String get mobilityTripDistanceLabel => 'مسافة الرحلة';
+
+  @override
+  String get mobilityEtaLabel => 'المدة المقدرة';
+
+  @override
+  String get mobilityPaymentMethodLabel => 'طريقة الدفع';
+
+  @override
+  String get mobilityPaymentMethodCash => 'نقدًا';
+
+  @override
+  String get mobilityPaymentMethodMobileMoney => 'موبايل موني';
+
+  @override
+  String get mobilityRefuseOfferCta => 'رفض';
+
+  @override
+  String get mobilityOfferDeclineConfirmTitle => 'رفض هذه الرحلة؟';
+
+  @override
+  String get mobilityOfferDeclineConfirmBody =>
+      'لن تتعرض لأي عقاب أبدًا لرفض رحلة غير آمنة أو غير مناسبة.';
+
+  @override
+  String get mobilityOfferDeclineConfirmCta => 'نعم، رفض';
+
+  @override
   String get mobilityRideDetailTitle => 'الرحلة';
 
   @override
@@ -651,6 +694,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsCancel => 'إلغاء';
+
+  @override
+  String get settingsAlertsTitle => 'تنبيهات الرحلات';
+
+  @override
+  String get settingsVibrationToggle => 'الاهتزاز عند رحلة جديدة';
+
+  @override
+  String get settingsVoiceToggle => 'الإعلان الصوتي عند رحلة جديدة';
 
   @override
   String get profileIdentityEyebrow => 'هوية السائق';
@@ -963,6 +1015,98 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navEarnings => 'الأرباح';
+
+  @override
+  String get navGoals => 'الأهداف';
+
+  @override
+  String get goalsTitle => 'الأهداف والتقدم';
+
+  @override
+  String get goalsLevelSectionTitle => 'المستوى';
+
+  @override
+  String get goalsMaxLevelReached => 'تم الوصول إلى أعلى مستوى';
+
+  @override
+  String goalsRidesToNextLevelLabel(String count) {
+    return '$count رحلة حتى المستوى التالي';
+  }
+
+  @override
+  String get goalsDailyGoalLabel => 'هدف اليوم';
+
+  @override
+  String get goalsWeeklyGoalLabel => 'هدف الأسبوع';
+
+  @override
+  String get goalsEarningsProgressLabel => 'الأرباح';
+
+  @override
+  String get goalsRidesProgressLabel => 'الرحلات';
+
+  @override
+  String get goalsNoGoalConfigured => 'لا يوجد هدف محدد حاليًا.';
+
+  @override
+  String get goalsBadgesSectionTitle => 'الأوسمة والإنجازات';
+
+  @override
+  String get goalsNoBadgesYet => 'لم تحصل على أي وسام بعد. استمر في تقديم خدمة ممتازة!';
+
+  @override
+  String get badgePunctuality => 'الانضباط بالمواعيد';
+
+  @override
+  String get badgeSatisfaction => 'رضا العميل';
+
+  @override
+  String get badgeResponsibleDriving => 'القيادة المسؤولة';
+
+  @override
+  String get badgeReliability => 'الموثوقية';
+
+  @override
+  String get levelNewDriver => 'سائق جديد';
+
+  @override
+  String get levelBronze => 'برونزي';
+
+  @override
+  String get levelSilver => 'فضي';
+
+  @override
+  String get levelGold => 'ذهبي';
+
+  @override
+  String get levelPlatinum => 'بلاتيني';
+
+  @override
+  String get levelChampion => 'بطل NOKI';
+
+  @override
+  String get homeCockpitEarningsTodayLabel => 'أرباح اليوم';
+
+  @override
+  String get homeCockpitRidesTodayLabel => 'الرحلات المكتملة';
+
+  @override
+  String get homeCockpitBalanceLabel => 'الرصيد المتاح';
+
+  @override
+  String get homeCockpitLastRideLabel => 'آخر رحلة';
+
+  @override
+  String get homeCockpitNoRideYetLabel => 'لا توجد رحلة بعد';
+
+  @override
+  String get earningsTodayLabel => 'اليوم';
+
+  @override
+  String get earningsWeekLabel => 'هذا الأسبوع';
+
+  @override
+  String get earningsMonthLabel => 'هذا الشهر';
 
   @override
   String get earningsTitle => 'الأرباح والمحفظة';

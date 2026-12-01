@@ -264,6 +264,7 @@ Map<String, dynamic> sampleMobilityCargoOffer() => {
   'estimatedFare': {'amount': '350.00', 'currencyCode': 'MAD'},
   'estimatedRoadDistanceKm': 12.4,
   'geodesicDistanceKm': 10.1,
+  'paymentMethod': 'CASH',
   'offeredAt': '2026-08-01T09:20:00.000Z',
   'expiresAt': '2026-08-01T09:25:00.000Z',
 };
@@ -376,6 +377,9 @@ Map<String, dynamic> sampleMobilityOffer() => {
   'estimatedFare': {'amount': '85.00', 'currencyCode': 'MAD'},
   'estimatedRoadDistanceKm': 28.4,
   'geodesicDistanceKm': 24.1,
+  'paymentMethod': 'MOBILE_MONEY',
+  'driverNetAmount': '72.25',
+  'platformCommissionAmount': '12.75',
   'offeredAt': '2026-08-01T09:00:00.000Z',
   'expiresAt': '2026-08-01T09:05:00.000Z',
 };

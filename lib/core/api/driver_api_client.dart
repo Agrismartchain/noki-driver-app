@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 
 import '../errors/app_failure.dart';
 import 'finance/driver_finance_models.dart';
+import 'generated/driver_gamification_models.generated.dart';
 import 'generated/driver_models.generated.dart';
 import 'mfa/mfa_models.dart';
 import 'profile/driver_avatar_models.dart';
@@ -18,8 +19,17 @@ import 'profile/driver_avatar_models.dart';
 /// `test/fixtures/fake_driver_api_client.dart`).
 ///
 /// The MFA methods below (`mfaEnrollStart`/`mfaEnrollConfirm`/`mfaVerify`)
-/// are the one exception to "every method maps to a whitelisted
-/// operationId": see `core/api/mfa/mfa_models.dart`'s doc comment for why.
+/// are one exception to "every method maps to a whitelisted operationId":
+/// see `core/api/mfa/mfa_models.dart`'s doc comment for why.
+///
+/// `declineMobilityOffer` and `gamificationSummary` are a second, same-shaped
+/// exception (driver gamification mission, 2026-12-01): both paths are real,
+/// already deployed on noki-api (`POST /v1/mobility/driver/offers/:id/decline`
+/// and `GET /v1/driver/gamification/summary`) but not yet in a published
+/// `@agrismartchain/noki-shared-contracts` snapshot this client's
+/// `contract/lock.json` was generated from -- hand-typed here instead of
+/// regenerating against an unpublished contract, same pattern as noki-admin's
+/// "FINAL INTEGRATION CLOSURE" targeted bindings.
 abstract class DriverApiClient {
   /// Either a full session ([AuthLoginSuccess]) or a pre-session MFA
   /// challenge ([AuthLoginMfaChallenge]) - `/v1/auth/login` returns 202 with
@@ -156,6 +166,12 @@ abstract class DriverApiClient {
   /// used by [mobilityOffers] above.
   Future<List<MobilityRideOfferDto>> listMobilityOffers();
   Future<MobilityRideDetailDto> acceptMobilityOffer(String offerId);
+
+  /// `POST /v1/mobility/driver/offers/:id/decline` -- idempotent; the request is
+  /// redispatched to the next eligible driver. [reason] is optional, free text,
+  /// at most 200 chars server-side (gamification mission, 2026-12-01: the
+  /// driver must never be penalized for declining an unsafe/unsuitable ride).
+  Future<MobilityRideOfferDto> declineMobilityOffer(String offerId, {String? reason});
   Future<MobilityRideDetailDto> transitionMobilityRide(
     String rideId,
     TransitionMobilityRideDto body,
@@ -163,6 +179,13 @@ abstract class DriverApiClient {
   Future<MobilityDriverDto> submitMobilityLocation(
     SubmitMobilityLocationDto body,
   );
+
+  // --- Driver gamification (goals/badges/levels), 2026-12-01 ---------------
+
+  Future<DriverGamificationSummaryDto> gamificationSummary({
+    required String organizationId,
+    required String countryCode,
+  });
 
   // --- Driver Profile Avatar (own-scoped NOKI media storage) ---------------
 
@@ -708,6 +731,37 @@ class DioDriverApiClient implements DriverApiClient {
           response.data as Map<String, dynamic>,
         );
       });
+
+  @override
+  Future<MobilityRideOfferDto> declineMobilityOffer(
+    String offerId, {
+    String? reason,
+  }) => _guarded(() async {
+    final response = await _dio.post(
+      '/v1/mobility/driver/offers/$offerId/decline',
+      data: {if (reason != null && reason.isNotEmpty) 'reason': reason},
+    );
+    return MobilityRideOfferDto.fromJson(
+      response.data as Map<String, dynamic>,
+    );
+  });
+
+  @override
+  Future<DriverGamificationSummaryDto> gamificationSummary({
+    required String organizationId,
+    required String countryCode,
+  }) => _guarded(() async {
+    final response = await _dio.get(
+      '/v1/driver/gamification/summary',
+      queryParameters: {
+        'organizationId': organizationId,
+        'countryCode': countryCode,
+      },
+    );
+    return DriverGamificationSummaryDto.fromJson(
+      response.data as Map<String, dynamic>,
+    );
+  });
 
   @override
   Future<MobilityRideDetailDto> transitionMobilityRide(

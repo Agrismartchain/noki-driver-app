@@ -9,6 +9,8 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/ui/noki_ui.dart';
+import '../../core/settings/offer_alert_settings_controller.dart';
+import '../../core/voice/voice_announcer.dart';
 import '../auth/auth_providers.dart';
 import '../delivery/delivery_history_screen.dart';
 import '../driver_context/driver_context_repository.dart';
@@ -67,6 +69,20 @@ class SettingsScreen extends ConsumerWidget {
                 onThemeSelected: (selection) => ref
                     .read(themeModeProvider.notifier)
                     .setThemeMode(selection.first),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xl),
+            NokiSurfaceCard(
+              key: const Key('profile-alerts-card'),
+              child: _AlertPreferencesCard(
+                vibrationEnabled: ref.watch(offerVibrationEnabledProvider),
+                voiceEnabled: ref.watch(voiceAnnouncementsEnabledProvider),
+                onVibrationChanged: (value) => ref
+                    .read(offerVibrationEnabledProvider.notifier)
+                    .setEnabled(value),
+                onVoiceChanged: (value) => ref
+                    .read(voiceAnnouncementsEnabledProvider.notifier)
+                    .setEnabled(value),
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
@@ -623,6 +639,55 @@ class _OperationalActivityCard extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Gamification mission (2026-12-01): "vibration configurable" + "notification
+/// vocale" toggles for a new ride offer. Both default to on; the sound alert
+/// itself is a short system alert, not a user preference, same as every
+/// other NOKI alert in the app.
+class _AlertPreferencesCard extends StatelessWidget {
+  const _AlertPreferencesCard({
+    required this.vibrationEnabled,
+    required this.voiceEnabled,
+    required this.onVibrationChanged,
+    required this.onVoiceChanged,
+  });
+
+  final bool vibrationEnabled;
+  final bool voiceEnabled;
+  final ValueChanged<bool> onVibrationChanged;
+  final ValueChanged<bool> onVoiceChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+          child: Text(
+            l10n.settingsAlertsTitle,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+        ),
+        SwitchListTile(
+          key: const Key('settings-vibration-switch'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.settingsVibrationToggle),
+          value: vibrationEnabled,
+          onChanged: onVibrationChanged,
+        ),
+        SwitchListTile(
+          key: const Key('settings-voice-switch'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.settingsVoiceToggle),
+          value: voiceEnabled,
+          onChanged: onVoiceChanged,
+        ),
+      ],
     );
   }
 }
