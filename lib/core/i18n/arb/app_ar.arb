@@ -303,6 +303,7 @@
   "mapGpsUnavailable": "الموقع غير متاح",
   "mapGpsDisabled": "تم تعطيل GPS",
   "mapRecenterAction": "إعادة التوسيط",
+  "mapNotConfigured": "الخريطة غير مهيأة لهذا الإصدار من التطبيق",
 
   "navigationRouteUnavailable": "الطريق غير متاح حاليًا.",
   "navigationRetryAction": "إعادة المحاولة",

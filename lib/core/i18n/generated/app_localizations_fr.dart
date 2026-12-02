@@ -953,6 +953,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mapRecenterAction => 'Recentrer';
 
   @override
+  String get mapNotConfigured =>
+      'Carte non configurée pour cette version de l\'application';
+
+  @override
   String get navigationRouteUnavailable =>
       'Itinéraire indisponible pour le moment.';
 

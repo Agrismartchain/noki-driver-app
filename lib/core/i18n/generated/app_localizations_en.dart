@@ -945,6 +945,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapRecenterAction => 'Recenter';
 
   @override
+  String get mapNotConfigured =>
+      'Map not configured for this version of the app';
+
+  @override
   String get navigationRouteUnavailable => 'Route unavailable right now.';
 
   @override

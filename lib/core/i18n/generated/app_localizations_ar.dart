@@ -934,6 +934,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapRecenterAction => 'إعادة التوسيط';
 
   @override
+  String get mapNotConfigured => 'الخريطة غير مهيأة لهذا الإصدار من التطبيق';
+
+  @override
   String get navigationRouteUnavailable => 'الطريق غير متاح حاليًا.';
 
   @override

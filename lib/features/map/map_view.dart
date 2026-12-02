@@ -15,6 +15,32 @@ import 'map_point.dart';
 /// OpenStreetMap `NetworkTileProvider`.
 final mapTileProvider = Provider<TileProvider?>((ref) => null);
 
+const String _tileUrlDefine = String.fromEnvironment('NOKI_MAP_TILE_URL');
+const String _envDefine = String.fromEnvironment('NOKI_ENV');
+
+/// Tile source, unified with `noki-customer-app`'s `resolveTileUrlTemplate`
+/// (`lib/core/maps/noki_map.dart`): staging/production must supply their own
+/// sovereign tile server (`--dart-define=NOKI_MAP_TILE_URL=https://tiles.../{z}/{x}/{y}.png`,
+/// the self-hosted stack already built in `noki-infra`, see
+/// `docs/operations/maps-geocoding-routing.md`) -- the public
+/// `tile.openstreetmap.org` servers are not a production backend and must
+/// never be a hidden fallback. Without the define a staging/production
+/// build draws no tiles (markers/route on a blank base, with an explicit
+/// "map not configured" banner -- never a silently blank map) instead of
+/// falling back to the public servers; development keeps the public
+/// default for local work. This fail-closed production guard must never be
+/// weakened, exactly like the Customer app's.
+String? resolveTileUrlTemplate({
+  String define = _tileUrlDefine,
+  String env = _envDefine,
+}) {
+  final configured = define.trim();
+  if (configured.isNotEmpty) return configured;
+  final normalized = env.trim().toLowerCase();
+  if (normalized == 'staging' || normalized == 'production') return null;
+  return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+}
+
 /// The one place `flutter_map`'s types are used directly (mandate §5).
 /// Business screens hand in plain [MapPoint]s; this widget owns tiles,
 /// markers, camera fit/follow and the recenter action.
@@ -180,6 +206,8 @@ class _NokiMapViewState extends State<NokiMapView> {
         ? widget.fallbackZoom
         : 2.0;
 
+    final tileUrl = resolveTileUrlTemplate();
+
     final mapWidget = FlutterMap(
       mapController: _controller,
       options: MapOptions(
@@ -197,10 +225,11 @@ class _NokiMapViewState extends State<NokiMapView> {
         },
       ),
       children: [
-        ColorFiltered(
-          colorFilter: isDark ? _darkMapFilter : _lightMapFilter,
-          child: _tileLayer(),
-        ),
+        if (tileUrl != null)
+          ColorFiltered(
+            colorFilter: isDark ? _darkMapFilter : _lightMapFilter,
+            child: _tileLayer(tileUrl),
+          ),
         // Route polyline sits below MarkerLayer (mandate: the route
         // never occludes markers) and is only ever drawn when real
         // backend geometry is supplied - see class doc.
@@ -293,12 +322,37 @@ class _NokiMapViewState extends State<NokiMapView> {
               onPressed: _onRecenter,
             ),
           ),
+        // tileUrl == null means this build has no NOKI_MAP_TILE_URL configured at all in
+        // staging/production (unified with noki-customer-app's noki_map.dart): never a
+        // silently blank map again.
+        if (tileUrl == null)
+          PositionedDirectional(
+            start: 12,
+            end: widget.showRecenterButton ? 60 : 12,
+            bottom: 14,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.surface.withValues(alpha: 0.96),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: colors.brandAccent.withValues(alpha: 0.45)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  child: Text(
+                    AppLocalizations.of(context).mapNotConfigured,
+                    style: TextStyle(fontSize: 12, color: colors.textPrimary),
+                  ),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }
 
-  Widget _tileLayer() => TileLayer(
-    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  Widget _tileLayer(String tileUrl) => TileLayer(
+    urlTemplate: tileUrl,
     userAgentPackageName: 'com.noki.driver_app',
     maxZoom: 19,
     tileProvider: widget.tileProvider,

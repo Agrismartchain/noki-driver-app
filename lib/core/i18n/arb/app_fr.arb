@@ -303,6 +303,7 @@
   "mapGpsUnavailable": "Position indisponible",
   "mapGpsDisabled": "GPS désactivé",
   "mapRecenterAction": "Recentrer",
+  "mapNotConfigured": "Carte non configurée pour cette version de l'application",
 
   "navigationRouteUnavailable": "Itinéraire indisponible pour le moment.",
   "navigationRetryAction": "Réessayer",

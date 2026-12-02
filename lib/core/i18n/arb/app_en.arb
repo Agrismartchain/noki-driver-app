@@ -312,6 +312,7 @@
   "mapGpsUnavailable": "Location unavailable",
   "mapGpsDisabled": "GPS disabled",
   "mapRecenterAction": "Recenter",
+  "mapNotConfigured": "Map not configured for this version of the app",
 
   "navigationRouteUnavailable": "Route unavailable right now.",
   "navigationRetryAction": "Retry",

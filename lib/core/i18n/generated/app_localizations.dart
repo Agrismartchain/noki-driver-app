@@ -1786,6 +1786,12 @@ abstract class AppLocalizations {
   /// **'Recenter'**
   String get mapRecenterAction;
 
+  /// No description provided for @mapNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Map not configured for this version of the app'**
+  String get mapNotConfigured;
+
   /// No description provided for @navigationRouteUnavailable.
   ///
   /// In en, this message translates to:
