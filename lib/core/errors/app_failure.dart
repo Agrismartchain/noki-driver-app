@@ -25,6 +25,7 @@ class AppFailure implements Exception {
     this.statusCode,
     this.fieldErrors,
     this.code,
+    this.retryAfterSeconds,
   });
 
   final AppFailureType type;
@@ -44,6 +45,10 @@ class AppFailure implements Exception {
   /// does not. Callers that need that distinction switch on [code] instead
   /// of parsing [message].
   final String? code;
+
+  /// DRIVER-AUTH-01 (Phase 30, AUTH-07): advisory seconds-until-retry on a rate-limited (429) response,
+  /// when the server could safely determine it. Display-only; never used to decide whether to retry.
+  final int? retryAfterSeconds;
 
   static AppFailure fromDioException(DioException e) {
     switch (e.type) {
@@ -113,6 +118,7 @@ class AppFailure implements Exception {
           message: message,
           statusCode: statusCode,
           code: code,
+          retryAfterSeconds: _extractRetryAfterSeconds(data),
         );
       default:
         if (statusCode != null && statusCode >= 500) {
@@ -130,6 +136,13 @@ class AppFailure implements Exception {
           code: code,
         );
     }
+  }
+
+  static int? _extractRetryAfterSeconds(dynamic data) {
+    if (data is Map && data['retryAfterSeconds'] is int) {
+      return data['retryAfterSeconds'] as int;
+    }
+    return null;
   }
 
   static String? _extractCode(dynamic data) {

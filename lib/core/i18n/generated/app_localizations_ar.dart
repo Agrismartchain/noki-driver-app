@@ -16,6 +16,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginEmailLabel => 'البريد الإلكتروني';
 
   @override
+  String get loginPhoneLabel => 'رقم الهاتف';
+
+  @override
   String get loginPasswordLabel => 'كلمة المرور';
 
   @override
@@ -29,6 +32,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loginEmailInvalid => 'أدخل بريدًا إلكترونيًا صالحًا';
+
+  @override
+  String get loginPhoneRequired => 'أدخل رقم هاتفك';
+
+  @override
+  String get loginPhoneInvalid => 'أدخل رقم هاتف صالحًا لهذا البلد';
+
+  @override
+  String get loginUseEmailInstead => 'استخدام البريد الإلكتروني بدلاً من ذلك';
+
+  @override
+  String get loginUsePhoneInstead => 'استخدام رقم الهاتف بدلاً من ذلك';
 
   @override
   String get loginPasswordRequired => 'أدخل كلمة المرور';
@@ -859,6 +874,18 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorMfaLocked =>
       'عدد كبير جدًا من الرموز غير الصحيحة. انتظر بضع دقائق ثم حاول مرة أخرى.';
+
+  @override
+  String errorRateLimitedWithSeconds(int seconds) {
+    return 'محاولات كثيرة جدًا. حاول مرة أخرى بعد ${seconds} ثانية.';
+  }
+
+  @override
+  String get errorInvalidCredentials =>
+      'رقم الهاتف أو البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get errorSessionExpired => 'انتهت صلاحية جلستك. أعد تسجيل الدخول.';
 
   @override
   String get actionRetry => 'إعادة المحاولة';

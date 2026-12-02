@@ -20,6 +20,15 @@ String localizeFailure(BuildContext context, AppFailure failure) {
       return l10n.errorMfaChallengeExpired;
     case 'MFA_LOCKED':
       return l10n.errorMfaLocked;
+    // BUG-002/DRIVER-AUTH-01 (Phase 30): the API now gives login-credential failure and refresh/session
+    // expiry distinct codes (see auth.service.ts `invalidCredentials()`/`invalidRefreshToken()`) so an
+    // initial wrong-password 401 no longer renders as "your session has expired". `errorUnauthenticated`
+    // remains the fallback for a 401 with no specific code (e.g. a mid-session access-token rejection),
+    // where "session expired" is the correct message.
+    case 'INVALID_CREDENTIALS':
+      return l10n.errorInvalidCredentials;
+    case 'SESSION_EXPIRED':
+      return l10n.errorSessionExpired;
   }
   switch (failure.type) {
     case AppFailureType.network:
@@ -37,7 +46,11 @@ String localizeFailure(BuildContext context, AppFailure failure) {
     case AppFailureType.conflict:
       return l10n.errorConflict;
     case AppFailureType.rateLimited:
-      return l10n.errorRateLimited;
+      // AUTH-07 (Phase 30): show the server's advisory retry countdown when it provided one.
+      final retryAfterSeconds = failure.retryAfterSeconds;
+      return retryAfterSeconds != null
+          ? l10n.errorRateLimitedWithSeconds(retryAfterSeconds)
+          : l10n.errorRateLimited;
     case AppFailureType.server:
       return l10n.errorServer;
     case AppFailureType.unknown:

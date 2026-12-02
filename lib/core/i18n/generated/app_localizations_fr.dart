@@ -16,6 +16,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loginEmailLabel => 'E-mail';
 
   @override
+  String get loginPhoneLabel => 'Numéro de téléphone';
+
+  @override
   String get loginPasswordLabel => 'Mot de passe';
 
   @override
@@ -29,6 +32,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get loginEmailInvalid => 'Saisissez une adresse e-mail valide';
+
+  @override
+  String get loginPhoneRequired => 'Saisissez votre numéro de téléphone';
+
+  @override
+  String get loginPhoneInvalid => 'Saisissez un numéro de téléphone valide pour ce pays';
+
+  @override
+  String get loginUseEmailInstead => 'Utiliser l’e-mail à la place';
+
+  @override
+  String get loginUsePhoneInstead => 'Utiliser le numéro de téléphone à la place';
 
   @override
   String get loginPasswordRequired => 'Saisissez votre mot de passe';
@@ -875,6 +890,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errorMfaLocked =>
       'Trop de codes incorrects. Patientez quelques minutes puis réessayez.';
+
+  @override
+  String errorRateLimitedWithSeconds(int seconds) {
+    return 'Trop de tentatives. Réessayez dans ${seconds}s.';
+  }
+
+  @override
+  String get errorInvalidCredentials => 'Identifiant ou mot de passe incorrect.';
+
+  @override
+  String get errorSessionExpired => 'Votre session a expiré. Reconnectez-vous.';
 
   @override
   String get actionRetry => 'Réessayer';

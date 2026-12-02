@@ -150,11 +150,16 @@ class FakeDriverApiClient implements DriverApiClient {
   int loginCallCount = 0;
   int refreshCallCount = 0;
 
+  /// DRIVER-AUTH-01 (Phase 30): captures exactly what [LoginScreen] sent as the login identifier, so
+  /// tests can assert the phone field was normalized to E.164 (or that an e-mail passed through as-is).
+  String? lastLoginIdentifier;
+
   @override
   Future<AuthLoginResult> login({
     required String email,
     required String password,
   }) async {
+    lastLoginIdentifier = email;
     loginCallCount++;
     if (loginDelay != null) await Future<void>.delayed(loginDelay!);
     if (loginFailure != null) throw loginFailure!;

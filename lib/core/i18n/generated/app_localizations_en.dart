@@ -16,6 +16,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginEmailLabel => 'Email';
 
   @override
+  String get loginPhoneLabel => 'Phone number';
+
+  @override
   String get loginPasswordLabel => 'Password';
 
   @override
@@ -29,6 +32,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get loginPhoneRequired => 'Enter your phone number';
+
+  @override
+  String get loginPhoneInvalid => 'Enter a valid phone number for this country';
+
+  @override
+  String get loginUseEmailInstead => 'Use e-mail instead';
+
+  @override
+  String get loginUsePhoneInstead => 'Use phone number instead';
 
   @override
   String get loginPasswordRequired => 'Enter your password';
@@ -867,6 +882,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorMfaLocked =>
       'Too many incorrect codes. Wait a few minutes and try again.';
+
+  @override
+  String errorRateLimitedWithSeconds(int seconds) {
+    return 'Too many attempts. Try again in ${seconds}s.';
+  }
+
+  @override
+  String get errorInvalidCredentials =>
+      'Incorrect phone number/email or password.';
+
+  @override
+  String get errorSessionExpired => 'Your session has expired. Sign in again.';
 
   @override
   String get actionRetry => 'Retry';

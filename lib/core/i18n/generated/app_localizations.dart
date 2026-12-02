@@ -112,6 +112,12 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get loginEmailLabel;
 
+  /// No description provided for @loginPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get loginPhoneLabel;
+
   /// No description provided for @loginPasswordLabel.
   ///
   /// In en, this message translates to:
@@ -141,6 +147,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid email address'**
   String get loginEmailInvalid;
+
+  /// No description provided for @loginPhoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number'**
+  String get loginPhoneRequired;
+
+  /// No description provided for @loginPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number for this country'**
+  String get loginPhoneInvalid;
+
+  /// No description provided for @loginUseEmailInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use e-mail instead'**
+  String get loginUseEmailInstead;
+
+  /// No description provided for @loginUsePhoneInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use phone number instead'**
+  String get loginUsePhoneInstead;
 
   /// No description provided for @loginPasswordRequired.
   ///
@@ -1647,6 +1677,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many incorrect codes. Wait a few minutes and try again.'**
   String get errorMfaLocked;
+
+  /// No description provided for @errorRateLimitedWithSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in {seconds}s.'**
+  String errorRateLimitedWithSeconds(int seconds);
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect phone number/email or password.'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get errorSessionExpired;
 
   /// No description provided for @actionRetry.
   ///
