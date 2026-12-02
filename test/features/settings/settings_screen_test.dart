@@ -111,6 +111,11 @@ void main() {
       theme: buildNokiTheme(NokiColors.dark, Brightness.dark),
     );
 
+    await tester.scrollUntilVisible(
+      find.text('Operational status'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Operational status'), findsOneWidget);
     expect(
       Theme.of(tester.element(find.byType(SettingsScreen))).brightness,
@@ -149,30 +154,33 @@ void main() {
     'BUSY': (NokiBadgeTone.danger, 'Availability: Busy'),
     'OFFLINE': (NokiBadgeTone.offline, 'Availability: Offline'),
   }.entries) {
-    testWidgets('renders the profile ${entry.key} availability badge with the mandated color tone', (tester) async {
-      final overrides = await _authenticatedOverrides(
-        mobilityAvailabilityStatus: entry.key,
-      );
+    testWidgets(
+      'renders the profile ${entry.key} availability badge with the mandated color tone',
+      (tester) async {
+        final overrides = await _authenticatedOverrides(
+          mobilityAvailabilityStatus: entry.key,
+        );
 
-      await pumpWithProviders(
-        tester,
-        const SettingsScreen(),
-        overrides: overrides.cast(),
-      );
+        await pumpWithProviders(
+          tester,
+          const SettingsScreen(),
+          overrides: overrides.cast(),
+        );
 
-      await tester.scrollUntilVisible(
-        find.text(entry.value.$2),
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
+        await tester.scrollUntilVisible(
+          find.text(entry.value.$2),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
 
-      final badge = tester.widget<NokiBadge>(
-        find.ancestor(
-          of: find.text(entry.value.$2),
-          matching: find.byType(NokiBadge),
-        ),
-      );
-      expect(badge.tone, entry.value.$1);
-    });
+        final badge = tester.widget<NokiBadge>(
+          find.ancestor(
+            of: find.text(entry.value.$2),
+            matching: find.byType(NokiBadge),
+          ),
+        );
+        expect(badge.tone, entry.value.$1);
+      },
+    );
   }
 }

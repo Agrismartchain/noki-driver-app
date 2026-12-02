@@ -1067,7 +1067,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalsBadgesSectionTitle => 'Badges and achievements';
 
   @override
-  String get goalsNoBadgesYet => 'No badge earned yet. Keep up the great service!';
+  String get goalsNoBadgesYet =>
+      'No badge earned yet. Keep up the great service!';
 
   @override
   String get badgePunctuality => 'Punctuality';

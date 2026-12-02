@@ -1055,7 +1055,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get goalsBadgesSectionTitle => 'الأوسمة والإنجازات';
 
   @override
-  String get goalsNoBadgesYet => 'لم تحصل على أي وسام بعد. استمر في تقديم خدمة ممتازة!';
+  String get goalsNoBadgesYet =>
+      'لم تحصل على أي وسام بعد. استمر في تقديم خدمة ممتازة!';
 
   @override
   String get badgePunctuality => 'الانضباط بالمواعيد';

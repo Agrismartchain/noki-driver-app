@@ -1072,7 +1072,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goalsRidesProgressLabel => 'Courses';
 
   @override
-  String get goalsNoGoalConfigured => 'Aucun objectif configuré pour le moment.';
+  String get goalsNoGoalConfigured =>
+      'Aucun objectif configuré pour le moment.';
 
   @override
   String get goalsBadgesSectionTitle => 'Badges et accomplissements';

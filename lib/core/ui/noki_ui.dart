@@ -110,7 +110,10 @@ class NokiSurfaceCard extends StatelessWidget {
       ),
       child: Padding(
         padding: padding ?? EdgeInsets.all(metrics.cardPadding),
-        child: child,
+        child: Material(
+          color: Colors.transparent,
+          child: child,
+        ),
       ),
     );
 

@@ -183,20 +183,20 @@ void main() {
           ..workFeedResponse = DriverWorkFeedListResponseDto.fromJson(
             _multiServiceWorkFeed(),
           );
-        final location = FakeLocationRepository(
-          state: LocationPermissionState.granted,
-        )..position = Position(
-          latitude: -4.2634,
-          longitude: 15.2429,
-          timestamp: DateTime(2026, 11, 27),
-          accuracy: 8,
-          altitude: 0,
-          altitudeAccuracy: 0,
-          heading: 0,
-          headingAccuracy: 0,
-          speed: 0,
-          speedAccuracy: 0,
-        );
+        final location =
+            FakeLocationRepository(state: LocationPermissionState.granted)
+              ..position = Position(
+                latitude: -4.2634,
+                longitude: 15.2429,
+                timestamp: DateTime(2026, 11, 27),
+                accuracy: 8,
+                altitude: 0,
+                altitudeAccuracy: 0,
+                heading: 0,
+                headingAccuracy: 0,
+                speed: 0,
+                speedAccuracy: 0,
+              );
 
         await pumpWithProviders(
           tester,
@@ -212,10 +212,7 @@ void main() {
         expect(find.text('Bonjour, Jean-Luc Mbemba'), findsOneWidget);
         expect(find.byKey(const Key('home-embedded-map')), findsOneWidget);
         expect(find.byType(FlutterMap), findsOneWidget);
-        expect(
-          find.textContaining('NOKI Brazzaville (CG)'),
-          findsOneWidget,
-        );
+        expect(find.textContaining('NOKI Brazzaville (CG)'), findsOneWidget);
         expect(find.byKey(const Key('noki-map-marker-driver')), findsOneWidget);
 
         // Dragging vertically starting ON the embedded map must scroll Home
@@ -244,7 +241,8 @@ void main() {
         expect(
           afterMapDragOffset,
           greaterThan(100),
-          reason: 'Dragging vertically on the embedded Home map must scroll Home',
+          reason:
+              'Dragging vertically on the embedded Home map must scroll Home',
         );
 
         await tester.scrollUntilVisible(
@@ -259,9 +257,11 @@ void main() {
           findsOneWidget,
         );
         expect(
-          tester.getBottomLeft(
-            find.byKey(const Key('home-work-feed-summary-card')),
-          ).dy,
+          tester
+              .getBottomLeft(
+                find.byKey(const Key('home-work-feed-summary-card')),
+              )
+              .dy,
           lessThanOrEqualTo(720),
         );
       },
@@ -440,87 +440,100 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(
-          tester.getBottomLeft(find.byKey(const Key('profile-logout-button'))).dy,
+          tester
+              .getBottomLeft(find.byKey(const Key('profile-logout-button')))
+              .dy,
           lessThanOrEqualTo(navBarTop),
         );
       },
     );
   });
 
-  group('P0 Theme readability (light & dark) and Profile null delivery fix', () {
-    test('offline badge and dark chrome ink preserve readable contrast in both themes', () {
-      expect(
-        _contrastRatio(NokiColors.dark.offline, NokiColors.dark.offlineSurface),
-        greaterThanOrEqualTo(4.5),
-      );
-      expect(
-        _contrastRatio(
-          NokiColors.light.offline,
-          NokiColors.light.offlineSurface,
-        ),
-        greaterThanOrEqualTo(4.5),
-      );
-      expect(
-        _contrastRatio(
-          NokiColors.dark.chromeInk,
-          NokiColors.dark.chromeSurface,
-        ),
-        greaterThanOrEqualTo(10.0),
-      );
-    });
-
-    testWidgets(
-      'Profile without Delivery profile never shows "Livraison: Une erreur est survenue."',
-      (tester) async {
-        final client = FakeDriverApiClient()
-          ..driverContextResponse = DriverContextResponseDto.fromJson(
-            _congoDriverContext(withDeliveryProfile: false),
-          );
-        final storage = FakeSecureSessionStorage();
-        await storage.writeAccessToken('access-token');
-        await storage.writeRefreshToken('refresh-token');
-
-        await pumpWithProviders(
-          tester,
-          const SettingsScreen(),
-          locale: const Locale('fr'),
-          theme: buildNokiTheme(NokiColors.dark, Brightness.dark),
-          overrides: [
-            driverApiClientProvider.overrideWithValue(client),
-            secureSessionStorageProvider.overrideWithValue(storage),
-          ],
-        );
-
-        expect(find.text('Livraison: Non activé'), findsOneWidget);
-        expect(find.textContaining('Une erreur est survenue'), findsNothing);
-      },
-    );
-
-    testWidgets(
-      'NokiScreenBackground renders a sober surface with no grid CustomPaint',
-      (tester) async {
-        await pumpWithProviders(
-          tester,
-          const Scaffold(
-            body: NokiScreenBackground(
-              showMapGrid: true,
-              child: Text('Clean surface'),
-            ),
-          ),
-          theme: buildNokiTheme(NokiColors.dark, Brightness.dark),
-        );
-
-        expect(find.text('Clean surface'), findsOneWidget);
+  group(
+    'P0 Theme readability (light & dark) and Profile null delivery fix',
+    () {
+      test('offline badge and dark chrome ink preserve readable contrast in both themes', () {
         expect(
-          find.descendant(
-            of: find.byType(NokiScreenBackground),
-            matching: find.byType(CustomPaint),
+          _contrastRatio(
+            NokiColors.dark.offline,
+            NokiColors.dark.offlineSurface,
           ),
-          findsNothing,
+          greaterThanOrEqualTo(4.5),
         );
-      },
-    );
-  });
+        expect(
+          _contrastRatio(
+            NokiColors.light.offline,
+            NokiColors.light.offlineSurface,
+          ),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          _contrastRatio(
+            NokiColors.dark.chromeInk,
+            NokiColors.dark.chromeSurface,
+          ),
+          greaterThanOrEqualTo(10.0),
+        );
+      });
+
+      testWidgets(
+        'Profile without Delivery profile never shows "Livraison: Une erreur est survenue."',
+        (tester) async {
+          final client = FakeDriverApiClient()
+            ..driverContextResponse = DriverContextResponseDto.fromJson(
+              _congoDriverContext(withDeliveryProfile: false),
+            );
+          final storage = FakeSecureSessionStorage();
+          await storage.writeAccessToken('access-token');
+          await storage.writeRefreshToken('refresh-token');
+
+          await pumpWithProviders(
+            tester,
+            const SettingsScreen(),
+            locale: const Locale('fr'),
+            theme: buildNokiTheme(NokiColors.dark, Brightness.dark),
+            overrides: [
+              driverApiClientProvider.overrideWithValue(client),
+              secureSessionStorageProvider.overrideWithValue(storage),
+            ],
+          );
+
+          await tester.scrollUntilVisible(
+            find.text('Livraison: Non activé'),
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+          expect(find.text('Livraison: Non activé'), findsOneWidget);
+          expect(find.textContaining('Une erreur est survenue'), findsNothing);
+        },
+      );
+
+      testWidgets(
+        'NokiScreenBackground renders a sober surface with no grid CustomPaint',
+        (tester) async {
+          await pumpWithProviders(
+            tester,
+            const Scaffold(
+              body: NokiScreenBackground(
+                showMapGrid: true,
+                child: Text('Clean surface'),
+              ),
+            ),
+            theme: buildNokiTheme(NokiColors.dark, Brightness.dark),
+          );
+
+          expect(find.text('Clean surface'), findsOneWidget);
+          expect(
+            find.descendant(
+              of: find.byType(NokiScreenBackground),
+              matching: find.byType(CustomPaint),
+            ),
+            findsNothing,
+          );
+        },
+      );
+    },
+  );
 
   group('P0 MFA opaque contrast and keyboard accessibility', () {
     for (final brightness in [Brightness.light, Brightness.dark]) {

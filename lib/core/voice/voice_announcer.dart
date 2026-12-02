@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -55,9 +56,7 @@ String _ttsLocaleFor(Locale? locale) {
 /// new announcement interrupts a stale one instead of queuing behind it
 /// (a driver must always hear the CURRENT offer, never a stale one).
 class VoiceAnnouncer {
-  VoiceAnnouncer(this._ref) {
-    _tts.setSpeechRate(0.48);
-  }
+  VoiceAnnouncer(this._ref);
 
   final Ref _ref;
   final FlutterTts _tts = FlutterTts();
@@ -65,14 +64,33 @@ class VoiceAnnouncer {
   Future<void> speak(String text) async {
     if (!_ref.read(voiceAnnouncementsEnabledProvider)) return;
     final locale = _ref.read(localeProvider);
-    await _tts.setLanguage(_ttsLocaleFor(locale));
-    await _tts.stop();
-    await _tts.speak(text);
+    try {
+      await _tts.setSpeechRate(0.48);
+      await _tts.setLanguage(_ttsLocaleFor(locale));
+      await _tts.stop();
+      await _tts.speak(text);
+    } on MissingPluginException {
+      debugPrint('NOKI: voice engine unavailable');
+    } on PlatformException {
+      debugPrint('NOKI: voice announcement failed');
+    }
+  }
+
+  Future<void> stop() async {
+    try {
+      await _tts.stop();
+    } on MissingPluginException {
+      debugPrint('NOKI: voice engine unavailable');
+    } on PlatformException {
+      debugPrint('NOKI: voice engine stop failed');
+    }
   }
 }
 
 final voiceAnnouncerProvider = Provider<VoiceAnnouncer>((ref) {
   final announcer = VoiceAnnouncer(ref);
-  ref.onDispose(() => announcer._tts.stop());
+  ref.onDispose(() {
+    announcer.stop();
+  });
   return announcer;
 });
