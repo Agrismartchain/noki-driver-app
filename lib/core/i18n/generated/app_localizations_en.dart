@@ -1397,6 +1397,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This phone number is already linked to another account.';
 
   @override
+  String get phoneVerificationChangeNotSupported =>
+      'Your phone number is already verified and can\'t be changed yet.';
+
+  @override
   String get phoneVerificationSuccessMessage =>
       'Your phone number is verified. You can now sign in with it.';
 

@@ -109,7 +109,7 @@ class _PhoneVerificationScreenState extends ConsumerState<PhoneVerificationScree
                         },
                       ),
                     PhoneVerificationStep.verified => _VerifiedStep(
-                        phoneE164: verificationState.verifiedPhoneE164 ?? '',
+                        phoneMasked: verificationState.verifiedPhoneMasked ?? '',
                         colors: colors,
                       ),
                   },
@@ -328,9 +328,9 @@ class _CodeStep extends StatelessWidget {
 }
 
 class _VerifiedStep extends StatelessWidget {
-  const _VerifiedStep({required this.phoneE164, required this.colors});
+  const _VerifiedStep({required this.phoneMasked, required this.colors});
 
-  final String phoneE164;
+  final String phoneMasked;
   final NokiColors colors;
 
   @override
@@ -348,7 +348,7 @@ class _VerifiedStep extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          phoneE164,
+          phoneMasked,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(color: colors.textPrimary),
         ),
         const SizedBox(height: AppSpacing.xl),

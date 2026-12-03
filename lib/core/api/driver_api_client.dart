@@ -411,7 +411,7 @@ class DioDriverApiClient implements DriverApiClient {
     required String phoneNumber,
   }) => _guarded(() async {
     final response = await _dio.post(
-      '/v1/driver/phone-verification/request',
+      '/v1/driver/phone/otp/request',
       data: PhoneVerificationRequestDto(
         countryCallingCode: countryCallingCode,
         phoneNumber: phoneNumber,
@@ -430,7 +430,7 @@ class DioDriverApiClient implements DriverApiClient {
     required String code,
   }) => _guarded(() async {
     final response = await _dio.post(
-      '/v1/driver/phone-verification/confirm',
+      '/v1/driver/phone/otp/verify',
       data: PhoneVerificationConfirmDto(
         challengeId: challengeId,
         countryCallingCode: countryCallingCode,

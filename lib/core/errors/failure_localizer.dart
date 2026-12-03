@@ -29,15 +29,24 @@ String localizeFailure(BuildContext context, AppFailure failure) {
       return l10n.errorInvalidCredentials;
     case 'SESSION_EXPIRED':
       return l10n.errorSessionExpired;
-    // DRIVER-AUTH-01 (Phase 30, Closure Batch 02): driver phone proof-of-possession - see
-    // phone_verification_models.dart's doc comment for why these codes are an assumed contract.
-    case 'PHONE_VERIFICATION_CODE_INVALID':
+    // DRIVER-AUTH-01 (Phase 30, Closure Batch 02): driver phone proof-of-possession.
+    // Reconciled against the real noki-api contract (POST /v1/driver/phone/otp/{request,verify},
+    // commit a8cdc30) after it landed - these are the real DriverPhoneOtpService error codes,
+    // no longer an assumed contract.
+    case 'DRIVER_PHONE_OTP_INVALID':
       return l10n.phoneVerificationCodeInvalid;
-    case 'PHONE_VERIFICATION_CHALLENGE_EXPIRED':
-    case 'PHONE_VERIFICATION_CHALLENGE_INVALID':
+    case 'DRIVER_PHONE_OTP_EXPIRED':
+    case 'DRIVER_PHONE_OTP_CHALLENGE_NOT_FOUND':
+    case 'DRIVER_PHONE_OTP_ALREADY_USED':
       return l10n.phoneVerificationCodeExpired;
-    case 'PHONE_ALREADY_VERIFIED_ELSEWHERE':
+    case 'DRIVER_PHONE_ALREADY_OWNED':
       return l10n.phoneVerificationAlreadyOwned;
+    case 'DRIVER_PHONE_CHANGE_NOT_SUPPORTED':
+      return l10n.phoneVerificationChangeNotSupported;
+    // DRIVER_PHONE_OTP_TOO_MANY_ATTEMPTS and DRIVER_PHONE_OTP_RESEND_COOLDOWN are both real
+    // 429s (see driver-phone-otp.service.ts's rateLimited() helper) - no code-specific case
+    // needed, they fall through to the generic AppFailureType.rateLimited branch below, same
+    // as every other throttled endpoint (AUTH-07).
   }
   switch (failure.type) {
     case AppFailureType.network:

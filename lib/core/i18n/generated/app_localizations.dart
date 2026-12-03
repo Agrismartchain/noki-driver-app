@@ -2620,6 +2620,12 @@ abstract class AppLocalizations {
   /// **'This phone number is already linked to another account.'**
   String get phoneVerificationAlreadyOwned;
 
+  /// No description provided for @phoneVerificationChangeNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number is already verified and can't be changed yet.'**
+  String get phoneVerificationChangeNotSupported;
+
   /// No description provided for @phoneVerificationSuccessMessage.
   ///
   /// In en, this message translates to:

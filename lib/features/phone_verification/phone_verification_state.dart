@@ -15,7 +15,7 @@ class PhoneVerificationState {
     this.isSubmitting = false,
     this.failure,
     this.challengeId,
-    this.verifiedPhoneE164,
+    this.verifiedPhoneMasked,
     this.resendAvailableAt,
   });
 
@@ -28,7 +28,7 @@ class PhoneVerificationState {
   final String? challengeId;
 
   /// Set only once [step] reaches [PhoneVerificationStep.verified].
-  final String? verifiedPhoneE164;
+  final String? verifiedPhoneMasked;
 
   /// Server-advised instant (ISO-8601) before which "resend code" is
   /// disabled. Display-only, like `AppFailure.retryAfterSeconds` elsewhere
@@ -40,7 +40,7 @@ class PhoneVerificationState {
     bool? isSubmitting,
     AppFailure? failure,
     String? challengeId,
-    String? verifiedPhoneE164,
+    String? verifiedPhoneMasked,
     DateTime? resendAvailableAt,
     bool clearFailure = false,
   }) {
@@ -49,7 +49,7 @@ class PhoneVerificationState {
       isSubmitting: isSubmitting ?? this.isSubmitting,
       failure: clearFailure ? null : (failure ?? this.failure),
       challengeId: challengeId ?? this.challengeId,
-      verifiedPhoneE164: verifiedPhoneE164 ?? this.verifiedPhoneE164,
+      verifiedPhoneMasked: verifiedPhoneMasked ?? this.verifiedPhoneMasked,
       resendAvailableAt: resendAvailableAt ?? this.resendAvailableAt,
     );
   }

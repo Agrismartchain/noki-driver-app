@@ -449,6 +449,7 @@
   "phoneVerificationCodeInvalid": "هذا الرمز غير صالح. حاول مرة أخرى.",
   "phoneVerificationCodeExpired": "انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا.",
   "phoneVerificationAlreadyOwned": "هذا رقم الهاتف مرتبط بالفعل بحساب آخر.",
+  "phoneVerificationChangeNotSupported": "رقم هاتفك مؤكد بالفعل ولا يمكن تغييره حاليًا.",
   "phoneVerificationSuccessMessage": "تم تأكيد رقم هاتفك. يمكنك الآن تسجيل الدخول به.",
   "phoneVerificationDone": "تم"
 }

@@ -86,15 +86,16 @@ class PhoneVerificationController extends AutoDisposeNotifier<PhoneVerificationS
       state = state.copyWith(
         step: PhoneVerificationStep.verified,
         isSubmitting: false,
-        verifiedPhoneE164: result.phoneE164,
+        verifiedPhoneMasked: result.phoneMasked,
       );
     } on AppFailure catch (failure) {
       // A dead challenge (expired/invalid) cannot be retried in place -
       // back to entering the phone number, mirroring
       // `AuthController._handleMfaChallengeFailure`'s own distinction
       // between "wrong code, stay put" and "challenge dead, start over".
-      if (failure.code == 'PHONE_VERIFICATION_CHALLENGE_EXPIRED' ||
-          failure.code == 'PHONE_VERIFICATION_CHALLENGE_INVALID') {
+      if (failure.code == 'DRIVER_PHONE_OTP_EXPIRED' ||
+          failure.code == 'DRIVER_PHONE_OTP_CHALLENGE_NOT_FOUND' ||
+          failure.code == 'DRIVER_PHONE_OTP_ALREADY_USED') {
         state = state.copyWith(
           step: PhoneVerificationStep.enterPhone,
           isSubmitting: false,

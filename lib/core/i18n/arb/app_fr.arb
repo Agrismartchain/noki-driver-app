@@ -449,6 +449,7 @@
   "phoneVerificationCodeInvalid": "Ce code n'est pas valide. Réessayez.",
   "phoneVerificationCodeExpired": "Ce code a expiré. Demandez-en un nouveau.",
   "phoneVerificationAlreadyOwned": "Ce numéro de téléphone est déjà associé à un autre compte.",
+  "phoneVerificationChangeNotSupported": "Votre numéro est déjà vérifié et ne peut pas encore être modifié.",
   "phoneVerificationSuccessMessage": "Votre numéro de téléphone est vérifié. Vous pouvez maintenant vous connecter avec.",
   "phoneVerificationDone": "Terminé"
 }

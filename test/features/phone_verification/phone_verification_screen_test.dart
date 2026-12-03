@@ -78,7 +78,8 @@ void main() {
       })
       ..confirmPhoneVerificationResponse = const PhoneVerificationResultResponseDto(
         verified: true,
-        phoneE164: '+242061234567',
+        phoneMasked: '+242*****67',
+        verifiedAt: '2026-12-03T12:01:30.000Z',
       );
 
     await _pump(tester, client);
@@ -93,7 +94,7 @@ void main() {
     expect(client.lastConfirmPhoneVerificationChallengeId, 'challenge-1');
     expect(client.lastConfirmPhoneVerificationCode, '123456');
     expect(find.text('Your phone number is verified. You can now sign in with it.'), findsOneWidget);
-    expect(find.text('+242061234567'), findsOneWidget);
+    expect(find.text('+242*****67'), findsOneWidget);
   });
 
   testWidgets('a wrong code shows a distinct error and stays on the code step', (tester) async {
@@ -106,7 +107,7 @@ void main() {
       })
       ..confirmPhoneVerificationFailure = const AppFailure(
         AppFailureType.validation,
-        code: 'PHONE_VERIFICATION_CODE_INVALID',
+        code: 'DRIVER_PHONE_OTP_INVALID',
       );
 
     await _pump(tester, client);
@@ -132,7 +133,7 @@ void main() {
       })
       ..confirmPhoneVerificationFailure = const AppFailure(
         AppFailureType.conflict,
-        code: 'PHONE_VERIFICATION_CHALLENGE_EXPIRED',
+        code: 'DRIVER_PHONE_OTP_EXPIRED',
       );
 
     await _pump(tester, client);
@@ -158,7 +159,7 @@ void main() {
       })
       ..confirmPhoneVerificationFailure = const AppFailure(
         AppFailureType.conflict,
-        code: 'PHONE_ALREADY_VERIFIED_ELSEWHERE',
+        code: 'DRIVER_PHONE_ALREADY_OWNED',
       );
 
     await _pump(tester, client);

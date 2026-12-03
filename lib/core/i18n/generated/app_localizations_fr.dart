@@ -1408,6 +1408,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce numéro de téléphone est déjà associé à un autre compte.';
 
   @override
+  String get phoneVerificationChangeNotSupported =>
+      'Votre numéro est déjà vérifié et ne peut pas encore être modifié.';
+
+  @override
   String get phoneVerificationSuccessMessage =>
       'Votre numéro de téléphone est vérifié. Vous pouvez maintenant vous connecter avec.';
 

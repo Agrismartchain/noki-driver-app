@@ -464,6 +464,7 @@
   "phoneVerificationCodeInvalid": "That code isn't valid. Try again.",
   "phoneVerificationCodeExpired": "This code expired. Request a new one.",
   "phoneVerificationAlreadyOwned": "This phone number is already linked to another account.",
+  "phoneVerificationChangeNotSupported": "Your phone number is already verified and can't be changed yet.",
   "phoneVerificationSuccessMessage": "Your phone number is verified. You can now sign in with it.",
   "phoneVerificationDone": "Done"
 }

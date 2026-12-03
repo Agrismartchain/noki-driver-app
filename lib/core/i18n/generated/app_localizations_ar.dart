@@ -1381,6 +1381,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phoneVerificationAlreadyOwned => 'هذا رقم الهاتف مرتبط بالفعل بحساب آخر.';
 
   @override
+  String get phoneVerificationChangeNotSupported =>
+      'رقم هاتفك مؤكد بالفعل ولا يمكن تغييره حاليًا.';
+
+  @override
   String get phoneVerificationSuccessMessage =>
       'تم تأكيد رقم هاتفك. يمكنك الآن تسجيل الدخول به.';
 
