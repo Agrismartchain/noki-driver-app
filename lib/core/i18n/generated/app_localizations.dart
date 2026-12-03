@@ -1648,6 +1648,12 @@ abstract class AppLocalizations {
   /// **'Too many attempts. Wait a moment and try again.'**
   String get errorRateLimited;
 
+  /// No description provided for @errorRateLimitedWithSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in {seconds}s.'**
+  String errorRateLimitedWithSeconds(int seconds);
+
   /// No description provided for @errorServer.
   ///
   /// In en, this message translates to:
@@ -1677,12 +1683,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many incorrect codes. Wait a few minutes and try again.'**
   String get errorMfaLocked;
-
-  /// No description provided for @errorRateLimitedWithSeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many attempts. Try again in {seconds}s.'**
-  String errorRateLimitedWithSeconds(int seconds);
 
   /// No description provided for @errorInvalidCredentials.
   ///
@@ -2623,7 +2623,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneVerificationChangeNotSupported.
   ///
   /// In en, this message translates to:
-  /// **'Your phone number is already verified and can't be changed yet.'**
+  /// **'Your phone number is already verified and can\'t be changed yet.'**
   String get phoneVerificationChangeNotSupported;
 
   /// No description provided for @phoneVerificationSuccessMessage.

@@ -37,13 +37,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loginPhoneRequired => 'Saisissez votre numéro de téléphone';
 
   @override
-  String get loginPhoneInvalid => 'Saisissez un numéro de téléphone valide pour ce pays';
+  String get loginPhoneInvalid =>
+      'Saisissez un numéro de téléphone valide pour ce pays';
 
   @override
   String get loginUseEmailInstead => 'Utiliser l’e-mail à la place';
 
   @override
-  String get loginUsePhoneInstead => 'Utiliser le numéro de téléphone à la place';
+  String get loginUsePhoneInstead =>
+      'Utiliser le numéro de téléphone à la place';
 
   @override
   String get loginPasswordRequired => 'Saisissez votre mot de passe';
@@ -874,6 +876,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Trop de tentatives. Patientez un instant puis réessayez.';
 
   @override
+  String errorRateLimitedWithSeconds(int seconds) {
+    return 'Trop de tentatives. Réessayez dans ${seconds}s.';
+  }
+
+  @override
   String get errorServer =>
       'Une erreur est survenue de notre côté. Réessayez sous peu.';
 
@@ -892,12 +899,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Trop de codes incorrects. Patientez quelques minutes puis réessayez.';
 
   @override
-  String errorRateLimitedWithSeconds(int seconds) {
-    return 'Trop de tentatives. Réessayez dans ${seconds}s.';
-  }
-
-  @override
-  String get errorInvalidCredentials => 'Identifiant ou mot de passe incorrect.';
+  String get errorInvalidCredentials =>
+      'Identifiant ou mot de passe incorrect.';
 
   @override
   String get errorSessionExpired => 'Votre session a expiré. Reconnectez-vous.';
@@ -1362,7 +1365,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileAvatarEditTooltip => 'Modifier la photo de profil';
 
   @override
-  String get settingsPhoneVerificationTitle => 'Vérifier le numéro de téléphone';
+  String get settingsPhoneVerificationTitle =>
+      'Vérifier le numéro de téléphone';
 
   @override
   String get settingsPhoneVerificationSubtitle =>
@@ -1398,10 +1402,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get phoneVerificationChangeNumber => 'Changer de numéro';
 
   @override
-  String get phoneVerificationCodeInvalid => 'Ce code n\'est pas valide. Réessayez.';
+  String get phoneVerificationCodeInvalid =>
+      'Ce code n\'est pas valide. Réessayez.';
 
   @override
-  String get phoneVerificationCodeExpired => 'Ce code a expiré. Demandez-en un nouveau.';
+  String get phoneVerificationCodeExpired =>
+      'Ce code a expiré. Demandez-en un nouveau.';
 
   @override
   String get phoneVerificationAlreadyOwned =>

@@ -866,6 +866,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many attempts. Wait a moment and try again.';
 
   @override
+  String errorRateLimitedWithSeconds(int seconds) {
+    return 'Too many attempts. Try again in ${seconds}s.';
+  }
+
+  @override
   String get errorServer =>
       'Something went wrong on our side. Try again shortly.';
 
@@ -882,11 +887,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorMfaLocked =>
       'Too many incorrect codes. Wait a few minutes and try again.';
-
-  @override
-  String errorRateLimitedWithSeconds(int seconds) {
-    return 'Too many attempts. Try again in ${seconds}s.';
-  }
 
   @override
   String get errorInvalidCredentials =>
@@ -1387,10 +1387,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneVerificationChangeNumber => 'Change number';
 
   @override
-  String get phoneVerificationCodeInvalid => 'That code isn\'t valid. Try again.';
+  String get phoneVerificationCodeInvalid =>
+      'That code isn\'t valid. Try again.';
 
   @override
-  String get phoneVerificationCodeExpired => 'This code expired. Request a new one.';
+  String get phoneVerificationCodeExpired =>
+      'This code expired. Request a new one.';
 
   @override
   String get phoneVerificationAlreadyOwned =>

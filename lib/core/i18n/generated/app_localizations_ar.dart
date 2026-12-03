@@ -859,6 +859,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'محاولات كثيرة جدًا. انتظر لحظة ثم حاول مرة أخرى.';
 
   @override
+  String errorRateLimitedWithSeconds(int seconds) {
+    return 'محاولات كثيرة جدًا. حاول مرة أخرى بعد $seconds ثانية.';
+  }
+
+  @override
   String get errorServer => 'حدث خطأ من جانبنا. حاول مرة أخرى بعد قليل.';
 
   @override
@@ -874,11 +879,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorMfaLocked =>
       'عدد كبير جدًا من الرموز غير الصحيحة. انتظر بضع دقائق ثم حاول مرة أخرى.';
-
-  @override
-  String errorRateLimitedWithSeconds(int seconds) {
-    return 'محاولات كثيرة جدًا. حاول مرة أخرى بعد ${seconds} ثانية.';
-  }
 
   @override
   String get errorInvalidCredentials =>
@@ -1341,7 +1341,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsPhoneVerificationTitle => 'تأكيد رقم الهاتف';
 
   @override
-  String get settingsPhoneVerificationSubtitle => 'تفعيل تسجيل الدخول برقم هاتفك';
+  String get settingsPhoneVerificationSubtitle =>
+      'تفعيل تسجيل الدخول برقم هاتفك';
 
   @override
   String get phoneVerificationHeadline => 'تأكيد رقم الهاتف';
@@ -1354,7 +1355,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phoneVerificationSendCode => 'إرسال الرمز';
 
   @override
-  String get phoneVerificationCodeSentMessage => 'أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إليك.';
+  String get phoneVerificationCodeSentMessage =>
+      'أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إليك.';
 
   @override
   String get phoneVerificationCodeLabel => 'رمز التحقق';
@@ -1372,13 +1374,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phoneVerificationChangeNumber => 'تغيير الرقم';
 
   @override
-  String get phoneVerificationCodeInvalid => 'هذا الرمز غير صالح. حاول مرة أخرى.';
+  String get phoneVerificationCodeInvalid =>
+      'هذا الرمز غير صالح. حاول مرة أخرى.';
 
   @override
-  String get phoneVerificationCodeExpired => 'انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا.';
+  String get phoneVerificationCodeExpired =>
+      'انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا.';
 
   @override
-  String get phoneVerificationAlreadyOwned => 'هذا رقم الهاتف مرتبط بالفعل بحساب آخر.';
+  String get phoneVerificationAlreadyOwned =>
+      'هذا رقم الهاتف مرتبط بالفعل بحساب آخر.';
 
   @override
   String get phoneVerificationChangeNotSupported =>
