@@ -22,6 +22,11 @@ void main() {
 
     // Arabic strings are present (real localized copy, not English fallback).
     expect(find.text('نوكي للسائقين'), findsOneWidget);
+    expect(find.text('رقم الهاتف'), findsOneWidget);
+
+    await tester.tap(find.text('استخدام البريد الإلكتروني بدلاً من ذلك'));
+    await tester.pumpAndSettle();
+
     expect(find.text('البريد الإلكتروني'), findsOneWidget);
 
     final directionality = Directionality.of(tester.element(find.byType(LoginScreen)));

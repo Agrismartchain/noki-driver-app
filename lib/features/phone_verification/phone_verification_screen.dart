@@ -331,7 +331,7 @@ class _VerifiedStep extends StatelessWidget {
   const _VerifiedStep({required this.phoneMasked, required this.colors});
 
   final String phoneMasked;
-  final NokiColors colors;
+  final NokiColorScheme colors;
 
   @override
   Widget build(BuildContext context) {
