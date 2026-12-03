@@ -15,6 +15,7 @@ import '../auth/auth_providers.dart';
 import '../delivery/delivery_history_screen.dart';
 import '../driver_context/driver_context_repository.dart';
 import '../mobility/mobility_history_screen.dart';
+import '../phone_verification/phone_verification_screen.dart';
 import '../profile/driver_avatar_sheet.dart';
 import '../vehicles/vehicles_screen.dart';
 
@@ -98,6 +99,20 @@ class SettingsScreen extends ConsumerWidget {
               _OperationalActivityCard(scope: scope),
               const SizedBox(height: AppSpacing.xl),
             ],
+            NokiSurfaceCard(
+              key: const Key('profile-phone-verification-card'),
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.phone_iphone, color: context.nokiColors.textPrimary),
+                title: Text(l10n.settingsPhoneVerificationTitle),
+                subtitle: Text(l10n.settingsPhoneVerificationSubtitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const PhoneVerificationScreen()),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xl),
             NokiSurfaceCard(
               tone: NokiSurfaceTone.defaultTone,
               child: SizedBox(

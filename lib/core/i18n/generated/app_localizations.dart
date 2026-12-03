@@ -2535,6 +2535,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit profile photo'**
   String get profileAvatarEditTooltip;
+
+  /// No description provided for @settingsPhoneVerificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify phone number'**
+  String get settingsPhoneVerificationTitle;
+
+  /// No description provided for @settingsPhoneVerificationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable signing in with your phone number'**
+  String get settingsPhoneVerificationSubtitle;
+
+  /// No description provided for @phoneVerificationHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify phone number'**
+  String get phoneVerificationHeadline;
+
+  /// No description provided for @phoneVerificationEnterPhoneSubheadline.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a 6-digit code to confirm this number is yours.'**
+  String get phoneVerificationEnterPhoneSubheadline;
+
+  /// No description provided for @phoneVerificationSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get phoneVerificationSendCode;
+
+  /// No description provided for @phoneVerificationCodeSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code we just sent you.'**
+  String get phoneVerificationCodeSentMessage;
+
+  /// No description provided for @phoneVerificationCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get phoneVerificationCodeLabel;
+
+  /// No description provided for @phoneVerificationCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code.'**
+  String get phoneVerificationCodeRequired;
+
+  /// No description provided for @phoneVerificationVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get phoneVerificationVerify;
+
+  /// No description provided for @phoneVerificationResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get phoneVerificationResend;
+
+  /// No description provided for @phoneVerificationChangeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get phoneVerificationChangeNumber;
+
+  /// No description provided for @phoneVerificationCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code isn\'t valid. Try again.'**
+  String get phoneVerificationCodeInvalid;
+
+  /// No description provided for @phoneVerificationCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code expired. Request a new one.'**
+  String get phoneVerificationCodeExpired;
+
+  /// No description provided for @phoneVerificationAlreadyOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number is already linked to another account.'**
+  String get phoneVerificationAlreadyOwned;
+
+  /// No description provided for @phoneVerificationSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number is verified. You can now sign in with it.'**
+  String get phoneVerificationSuccessMessage;
+
+  /// No description provided for @phoneVerificationDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get phoneVerificationDone;
 }
 
 class _AppLocalizationsDelegate

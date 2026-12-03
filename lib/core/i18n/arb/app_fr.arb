@@ -434,5 +434,21 @@
   "profileAvatarSavedMessage": "Photo de profil enregistrée.",
   "profileAvatarRemovedMessage": "Photo de profil retirée.",
   "profileAvatarUnavailableMessage": "La gestion de la photo de profil n'est pas encore disponible sur ce serveur.",
-  "profileAvatarEditTooltip": "Modifier la photo de profil"
+  "profileAvatarEditTooltip": "Modifier la photo de profil",
+  "settingsPhoneVerificationTitle": "Vérifier le numéro de téléphone",
+  "settingsPhoneVerificationSubtitle": "Activer la connexion avec votre numéro de téléphone",
+  "phoneVerificationHeadline": "Vérifier le numéro de téléphone",
+  "phoneVerificationEnterPhoneSubheadline": "Nous allons envoyer un code à 6 chiffres pour confirmer que ce numéro est bien le vôtre.",
+  "phoneVerificationSendCode": "Envoyer le code",
+  "phoneVerificationCodeSentMessage": "Saisissez le code à 6 chiffres que nous venons de vous envoyer.",
+  "phoneVerificationCodeLabel": "Code de vérification",
+  "phoneVerificationCodeRequired": "Saisissez le code à 6 chiffres.",
+  "phoneVerificationVerify": "Vérifier",
+  "phoneVerificationResend": "Renvoyer le code",
+  "phoneVerificationChangeNumber": "Changer de numéro",
+  "phoneVerificationCodeInvalid": "Ce code n'est pas valide. Réessayez.",
+  "phoneVerificationCodeExpired": "Ce code a expiré. Demandez-en un nouveau.",
+  "phoneVerificationAlreadyOwned": "Ce numéro de téléphone est déjà associé à un autre compte.",
+  "phoneVerificationSuccessMessage": "Votre numéro de téléphone est vérifié. Vous pouvez maintenant vous connecter avec.",
+  "phoneVerificationDone": "Terminé"
 }

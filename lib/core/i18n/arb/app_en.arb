@@ -449,5 +449,21 @@
   "profileAvatarSavedMessage": "Profile photo saved.",
   "profileAvatarRemovedMessage": "Profile photo removed.",
   "profileAvatarUnavailableMessage": "Profile photo management is not yet available on this server.",
-  "profileAvatarEditTooltip": "Edit profile photo"
+  "profileAvatarEditTooltip": "Edit profile photo",
+  "settingsPhoneVerificationTitle": "Verify phone number",
+  "settingsPhoneVerificationSubtitle": "Enable signing in with your phone number",
+  "phoneVerificationHeadline": "Verify phone number",
+  "phoneVerificationEnterPhoneSubheadline": "We will send a 6-digit code to confirm this number is yours.",
+  "phoneVerificationSendCode": "Send code",
+  "phoneVerificationCodeSentMessage": "Enter the 6-digit code we just sent you.",
+  "phoneVerificationCodeLabel": "Verification code",
+  "phoneVerificationCodeRequired": "Enter the 6-digit code.",
+  "phoneVerificationVerify": "Verify",
+  "phoneVerificationResend": "Resend code",
+  "phoneVerificationChangeNumber": "Change number",
+  "phoneVerificationCodeInvalid": "That code isn't valid. Try again.",
+  "phoneVerificationCodeExpired": "This code expired. Request a new one.",
+  "phoneVerificationAlreadyOwned": "This phone number is already linked to another account.",
+  "phoneVerificationSuccessMessage": "Your phone number is verified. You can now sign in with it.",
+  "phoneVerificationDone": "Done"
 }

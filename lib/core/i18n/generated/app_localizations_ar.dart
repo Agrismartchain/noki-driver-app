@@ -1336,4 +1336,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileAvatarEditTooltip => 'تعديل صورة الملف الشخصي';
+
+  @override
+  String get settingsPhoneVerificationTitle => 'تأكيد رقم الهاتف';
+
+  @override
+  String get settingsPhoneVerificationSubtitle => 'تفعيل تسجيل الدخول برقم هاتفك';
+
+  @override
+  String get phoneVerificationHeadline => 'تأكيد رقم الهاتف';
+
+  @override
+  String get phoneVerificationEnterPhoneSubheadline =>
+      'سنرسل رمزًا من 6 أرقام لتأكيد أن هذا الرقم هو رقمك.';
+
+  @override
+  String get phoneVerificationSendCode => 'إرسال الرمز';
+
+  @override
+  String get phoneVerificationCodeSentMessage => 'أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إليك.';
+
+  @override
+  String get phoneVerificationCodeLabel => 'رمز التحقق';
+
+  @override
+  String get phoneVerificationCodeRequired => 'أدخل الرمز المكوّن من 6 أرقام.';
+
+  @override
+  String get phoneVerificationVerify => 'تحقق';
+
+  @override
+  String get phoneVerificationResend => 'إعادة إرسال الرمز';
+
+  @override
+  String get phoneVerificationChangeNumber => 'تغيير الرقم';
+
+  @override
+  String get phoneVerificationCodeInvalid => 'هذا الرمز غير صالح. حاول مرة أخرى.';
+
+  @override
+  String get phoneVerificationCodeExpired => 'انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا.';
+
+  @override
+  String get phoneVerificationAlreadyOwned => 'هذا رقم الهاتف مرتبط بالفعل بحساب آخر.';
+
+  @override
+  String get phoneVerificationSuccessMessage =>
+      'تم تأكيد رقم هاتفك. يمكنك الآن تسجيل الدخول به.';
+
+  @override
+  String get phoneVerificationDone => 'تم';
 }

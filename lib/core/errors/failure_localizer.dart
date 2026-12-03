@@ -29,6 +29,15 @@ String localizeFailure(BuildContext context, AppFailure failure) {
       return l10n.errorInvalidCredentials;
     case 'SESSION_EXPIRED':
       return l10n.errorSessionExpired;
+    // DRIVER-AUTH-01 (Phase 30, Closure Batch 02): driver phone proof-of-possession - see
+    // phone_verification_models.dart's doc comment for why these codes are an assumed contract.
+    case 'PHONE_VERIFICATION_CODE_INVALID':
+      return l10n.phoneVerificationCodeInvalid;
+    case 'PHONE_VERIFICATION_CHALLENGE_EXPIRED':
+    case 'PHONE_VERIFICATION_CHALLENGE_INVALID':
+      return l10n.phoneVerificationCodeExpired;
+    case 'PHONE_ALREADY_VERIFIED_ELSEWHERE':
+      return l10n.phoneVerificationAlreadyOwned;
   }
   switch (failure.type) {
     case AppFailureType.network:

@@ -434,5 +434,21 @@
   "profileAvatarSavedMessage": "تم حفظ صورة الملف الشخصي.",
   "profileAvatarRemovedMessage": "تم حذف صورة الملف الشخصي.",
   "profileAvatarUnavailableMessage": "إدارة صورة الملف الشخصي غير متاحة بعد على هذا الخادم.",
-  "profileAvatarEditTooltip": "تعديل صورة الملف الشخصي"
+  "profileAvatarEditTooltip": "تعديل صورة الملف الشخصي",
+  "settingsPhoneVerificationTitle": "تأكيد رقم الهاتف",
+  "settingsPhoneVerificationSubtitle": "تفعيل تسجيل الدخول برقم هاتفك",
+  "phoneVerificationHeadline": "تأكيد رقم الهاتف",
+  "phoneVerificationEnterPhoneSubheadline": "سنرسل رمزًا من 6 أرقام لتأكيد أن هذا الرقم هو رقمك.",
+  "phoneVerificationSendCode": "إرسال الرمز",
+  "phoneVerificationCodeSentMessage": "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إليك.",
+  "phoneVerificationCodeLabel": "رمز التحقق",
+  "phoneVerificationCodeRequired": "أدخل الرمز المكوّن من 6 أرقام.",
+  "phoneVerificationVerify": "تحقق",
+  "phoneVerificationResend": "إعادة إرسال الرمز",
+  "phoneVerificationChangeNumber": "تغيير الرقم",
+  "phoneVerificationCodeInvalid": "هذا الرمز غير صالح. حاول مرة أخرى.",
+  "phoneVerificationCodeExpired": "انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا.",
+  "phoneVerificationAlreadyOwned": "هذا رقم الهاتف مرتبط بالفعل بحساب آخر.",
+  "phoneVerificationSuccessMessage": "تم تأكيد رقم هاتفك. يمكنك الآن تسجيل الدخول به.",
+  "phoneVerificationDone": "تم"
 }

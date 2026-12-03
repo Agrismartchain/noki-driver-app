@@ -1349,4 +1349,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileAvatarEditTooltip => 'Edit profile photo';
+
+  @override
+  String get settingsPhoneVerificationTitle => 'Verify phone number';
+
+  @override
+  String get settingsPhoneVerificationSubtitle =>
+      'Enable signing in with your phone number';
+
+  @override
+  String get phoneVerificationHeadline => 'Verify phone number';
+
+  @override
+  String get phoneVerificationEnterPhoneSubheadline =>
+      'We will send a 6-digit code to confirm this number is yours.';
+
+  @override
+  String get phoneVerificationSendCode => 'Send code';
+
+  @override
+  String get phoneVerificationCodeSentMessage =>
+      'Enter the 6-digit code we just sent you.';
+
+  @override
+  String get phoneVerificationCodeLabel => 'Verification code';
+
+  @override
+  String get phoneVerificationCodeRequired => 'Enter the 6-digit code.';
+
+  @override
+  String get phoneVerificationVerify => 'Verify';
+
+  @override
+  String get phoneVerificationResend => 'Resend code';
+
+  @override
+  String get phoneVerificationChangeNumber => 'Change number';
+
+  @override
+  String get phoneVerificationCodeInvalid => 'That code isn\'t valid. Try again.';
+
+  @override
+  String get phoneVerificationCodeExpired => 'This code expired. Request a new one.';
+
+  @override
+  String get phoneVerificationAlreadyOwned =>
+      'This phone number is already linked to another account.';
+
+  @override
+  String get phoneVerificationSuccessMessage =>
+      'Your phone number is verified. You can now sign in with it.';
+
+  @override
+  String get phoneVerificationDone => 'Done';
 }

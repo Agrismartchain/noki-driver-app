@@ -5,6 +5,7 @@ import 'package:noki_driver_app/core/api/finance/driver_finance_models.dart';
 import 'package:noki_driver_app/core/api/generated/driver_gamification_models.generated.dart';
 import 'package:noki_driver_app/core/api/generated/driver_models.generated.dart';
 import 'package:noki_driver_app/core/api/mfa/mfa_models.dart';
+import 'package:noki_driver_app/core/api/phone_verification/phone_verification_models.dart';
 import 'package:noki_driver_app/core/api/profile/driver_avatar_models.dart';
 import 'package:noki_driver_app/core/errors/app_failure.dart';
 
@@ -41,6 +42,17 @@ class FakeDriverApiClient implements DriverApiClient {
   int mfaVerifyCallCount = 0;
 
   int driverContextCallCount = 0;
+
+  PhoneVerificationChallengeResponseDto? requestPhoneVerificationResponse;
+  AppFailure? requestPhoneVerificationFailure;
+  String? lastRequestPhoneVerificationPhone;
+  int requestPhoneVerificationCallCount = 0;
+
+  PhoneVerificationResultResponseDto? confirmPhoneVerificationResponse;
+  AppFailure? confirmPhoneVerificationFailure;
+  String? lastConfirmPhoneVerificationCode;
+  String? lastConfirmPhoneVerificationChallengeId;
+  int confirmPhoneVerificationCallCount = 0;
 
   AuthTokensResponseDto? refreshResponse;
   AppFailure? refreshFailure;
@@ -225,6 +237,35 @@ class FakeDriverApiClient implements DriverApiClient {
     driverContextCallCount++;
     if (driverContextFailure != null) throw driverContextFailure!;
     return driverContextResponse!;
+  }
+
+  @override
+  Future<PhoneVerificationChallengeResponseDto> requestPhoneVerification({
+    required String countryCallingCode,
+    required String phoneNumber,
+  }) async {
+    requestPhoneVerificationCallCount++;
+    lastRequestPhoneVerificationPhone = '$countryCallingCode$phoneNumber';
+    if (requestPhoneVerificationFailure != null) {
+      throw requestPhoneVerificationFailure!;
+    }
+    return requestPhoneVerificationResponse!;
+  }
+
+  @override
+  Future<PhoneVerificationResultResponseDto> confirmPhoneVerification({
+    required String challengeId,
+    required String countryCallingCode,
+    required String phoneNumber,
+    required String code,
+  }) async {
+    confirmPhoneVerificationCallCount++;
+    lastConfirmPhoneVerificationChallengeId = challengeId;
+    lastConfirmPhoneVerificationCode = code;
+    if (confirmPhoneVerificationFailure != null) {
+      throw confirmPhoneVerificationFailure!;
+    }
+    return confirmPhoneVerificationResponse!;
   }
 
   @override

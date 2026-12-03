@@ -1360,4 +1360,57 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileAvatarEditTooltip => 'Modifier la photo de profil';
+
+  @override
+  String get settingsPhoneVerificationTitle => 'Vérifier le numéro de téléphone';
+
+  @override
+  String get settingsPhoneVerificationSubtitle =>
+      'Activer la connexion avec votre numéro de téléphone';
+
+  @override
+  String get phoneVerificationHeadline => 'Vérifier le numéro de téléphone';
+
+  @override
+  String get phoneVerificationEnterPhoneSubheadline =>
+      'Nous allons envoyer un code à 6 chiffres pour confirmer que ce numéro est bien le vôtre.';
+
+  @override
+  String get phoneVerificationSendCode => 'Envoyer le code';
+
+  @override
+  String get phoneVerificationCodeSentMessage =>
+      'Saisissez le code à 6 chiffres que nous venons de vous envoyer.';
+
+  @override
+  String get phoneVerificationCodeLabel => 'Code de vérification';
+
+  @override
+  String get phoneVerificationCodeRequired => 'Saisissez le code à 6 chiffres.';
+
+  @override
+  String get phoneVerificationVerify => 'Vérifier';
+
+  @override
+  String get phoneVerificationResend => 'Renvoyer le code';
+
+  @override
+  String get phoneVerificationChangeNumber => 'Changer de numéro';
+
+  @override
+  String get phoneVerificationCodeInvalid => 'Ce code n\'est pas valide. Réessayez.';
+
+  @override
+  String get phoneVerificationCodeExpired => 'Ce code a expiré. Demandez-en un nouveau.';
+
+  @override
+  String get phoneVerificationAlreadyOwned =>
+      'Ce numéro de téléphone est déjà associé à un autre compte.';
+
+  @override
+  String get phoneVerificationSuccessMessage =>
+      'Votre numéro de téléphone est vérifié. Vous pouvez maintenant vous connecter avec.';
+
+  @override
+  String get phoneVerificationDone => 'Terminé';
 }

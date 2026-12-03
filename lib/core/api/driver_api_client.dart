@@ -7,6 +7,7 @@ import 'finance/driver_finance_models.dart';
 import 'generated/driver_gamification_models.generated.dart';
 import 'generated/driver_models.generated.dart';
 import 'mfa/mfa_models.dart';
+import 'phone_verification/phone_verification_models.dart';
 import 'profile/driver_avatar_models.dart';
 
 /// Thin, hand-written transport layer over the generated Dart models.
@@ -71,6 +72,25 @@ abstract class DriverApiClient {
   });
 
   Future<DriverContextResponseDto> driverContext();
+
+  /// DRIVER-AUTH-01 (Phase 30, Closure Batch 02): starts the driver-scoped
+  /// phone proof-of-possession flow. Dispatches a one-time code to
+  /// [countryCallingCode]+[phoneNumber] via the existing OTP provider
+  /// infrastructure; does not yet create or verify anything.
+  Future<PhoneVerificationChallengeResponseDto> requestPhoneVerification({
+    required String countryCallingCode,
+    required String phoneNumber,
+  });
+
+  /// Confirms the code sent by [requestPhoneVerification]. On success, the
+  /// authenticated driver's own `ActorPhoneIdentity` is created/verified
+  /// server-side and phone sign-in becomes available going forward.
+  Future<PhoneVerificationResultResponseDto> confirmPhoneVerification({
+    required String challengeId,
+    required String countryCallingCode,
+    required String phoneNumber,
+    required String code,
+  });
   Future<DriverVehicleListResponseDto> driverVehicles({
     required String organizationId,
     required String countryCode,
@@ -383,6 +403,44 @@ class DioDriverApiClient implements DriverApiClient {
     final rawAvatar = body['avatarUrl'] as String?;
     _lastContextAvatarUrl = _resolveMediaUrl(rawAvatar);
     return DriverContextResponseDto.fromJson(body);
+  });
+
+  @override
+  Future<PhoneVerificationChallengeResponseDto> requestPhoneVerification({
+    required String countryCallingCode,
+    required String phoneNumber,
+  }) => _guarded(() async {
+    final response = await _dio.post(
+      '/v1/driver/phone-verification/request',
+      data: PhoneVerificationRequestDto(
+        countryCallingCode: countryCallingCode,
+        phoneNumber: phoneNumber,
+      ).toJson(),
+    );
+    return PhoneVerificationChallengeResponseDto.fromJson(
+      response.data as Map<String, dynamic>,
+    );
+  });
+
+  @override
+  Future<PhoneVerificationResultResponseDto> confirmPhoneVerification({
+    required String challengeId,
+    required String countryCallingCode,
+    required String phoneNumber,
+    required String code,
+  }) => _guarded(() async {
+    final response = await _dio.post(
+      '/v1/driver/phone-verification/confirm',
+      data: PhoneVerificationConfirmDto(
+        challengeId: challengeId,
+        countryCallingCode: countryCallingCode,
+        phoneNumber: phoneNumber,
+        code: code,
+      ).toJson(),
+    );
+    return PhoneVerificationResultResponseDto.fromJson(
+      response.data as Map<String, dynamic>,
+    );
   });
 
   @override
