@@ -59,6 +59,12 @@
 	     scanner screen opens. Manual entry remains the fallback. -->
 	<key>NSCameraUsageDescription</key>
 	<string>NOKI Driver uses the camera to scan a delivery's QR handoff code.</string>
+	<!-- Gallery selection for the driver profile photo
+	     (lib/features/profile/driver_avatar_picker.dart uses
+	     ImageSource.gallery) - requested only when the driver opens the
+	     photo picker from the profile screen. -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>NOKI Driver uses your photo library so you can choose a profile photo.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
