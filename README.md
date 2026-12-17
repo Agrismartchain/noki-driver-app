@@ -300,41 +300,18 @@ SHA (as is `actions/checkout`), matching this monorepo's existing
 pinned-action convention. No app is signed and no artifact is published by
 this workflow.
 
-### iOS build (unsigned, ARM64, Sideloadly testing only)
+### iOS build
 
-`.github/workflows/ios-build.yml` builds an **unsigned** release iOS app
-(`flutter build ios --release --no-codesign`) on a `macos-26` runner
-(Xcode 26.x) and packages it as `NOKI-Driver-iOS.ipa` for manual physical-
-device testing via Sideloadly with a free Apple ID. It reuses the same
-`flutter analyze` / `flutter test` non-regression gates as `ci.yml`, and
-`tool/verify_release_ipa.py` checks the packaged `Payload/Runner.app`
-structure, bundle id, version and that it contains an arm64 (not
-simulator-only) slice before anything is uploaded.
-
-It is `workflow_dispatch`-only (never runs on push/PR) and refuses to run
-unless the `confirm_private_handling` input is explicitly checked.
-
-**Why the gate exists:** this repository is currently **public**. A GitHub
-Actions artifact from a public repo's workflow run is downloadable by any
-signed-in GitHub account, not only collaborators. The IPA is unsigned, but
-it is built against the live production API host and carries the real
-bundle id/version, so it must not be left sitting as a public artifact.
-Until a decision is made, treat the artifact retention window (1 day) as
-the only protection. Options to resolve this properly, in order of
-preference, pending explicit validation before any is carried out:
-
-1. Make this repository private (simplest; changes nothing else about the
-   workflow).
-2. Retrieve the artifact immediately after each run and delete it from the
-   Actions run page, so the public exposure window is only the retention
-   period.
-3. Transfer the build to a private artifact store/infrastructure instead of
-   using GitHub Actions artifacts at all (requires naming that
-   infrastructure and its credentials - not set up here).
-
-No new repository is created and the existing repository's visibility is
-not changed by this workflow or by this lot - both require an explicit
-decision from the project owner.
+This repository is **public**, and a GitHub Actions artifact from a public
+repo's workflow run is downloadable by any signed-in GitHub account, not
+only collaborators. For that reason **no iOS build workflow runs from this
+repository**: there is no `ios-build.yml` here, and none should be added
+unless the repository's visibility changes. The unsigned ARM64 IPA build
+for physical-device Sideloadly testing is produced instead from the
+private `noki-customer-app` repository, from this repository's commit SHA.
+`tool/verify_release_ipa.py` (checks the packaged `Payload/Runner.app`
+structure, bundle id/version, and that it contains an arm64 - not
+simulator-only - Mach-O slice) is kept here so that build can reuse it.
 
 ## Limitations of DRIVER-APP-01
 
