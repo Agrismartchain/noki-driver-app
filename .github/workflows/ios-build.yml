@@ -1,0 +1,199 @@
+name: iOS Build (Unsigned ARM64, Sideloadly test)
+
+# PRIVACY NOTICE - READ BEFORE ENABLING
+#
+# This repository is currently PUBLIC on GitHub. A GitHub Actions artifact
+# uploaded from a workflow run on a public repository is downloadable by
+# any signed-in GitHub account, not only repository collaborators. The IPA
+# this workflow produces is unsigned (no distribution signature), but it is
+# built against the live NOKI production API host and contains the app's
+# real bundle identifier/version - it must not be left exposed as a public
+# artifact.
+#
+# This workflow therefore:
+#   - only runs on manual `workflow_dispatch` (never on push/PR),
+#   - refuses to build or upload anything unless the person triggering it
+#     explicitly ticks `confirm_private_handling`, acknowledging they will
+#     download the artifact and delete the workflow run's artifact (or move
+#     the repository to private / transfer the IPA to private infrastructure)
+#     promptly after retrieval,
+#   - uses the shortest practical artifact retention (1 day) to minimize the
+#     exposure window.
+#
+# Do not flip the default of `confirm_private_handling` to true, and do not
+# add a push/pull_request trigger, without an explicit decision to do so -
+# see README "iOS build" for the private-retrieval strategy options.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_private_handling:
+        description: 'I understand this repo is public, the IPA artifact will be downloadable by any GitHub account, and I will retrieve/delete it promptly or move it to private infrastructure.'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: '3.47.0'
+  XCODE_VERSION: '26.6'
+  EXPECTED_BUNDLE_ID: 'com.agrismartchain.noki.nokiDriverApp'
+  # Same live production API host already used (in plaintext) by
+  # android-release-aab.yml - not invented here, and not a secret.
+  NOKI_ENV: 'production'
+  NOKI_API_BASE_URL: 'https://api.noki-services.com'
+
+jobs:
+  build_unsigned_ipa:
+    name: Build unsigned release IPA (ARM64, no distribution signing)
+    runs-on: macos-26
+    timeout-minutes: 45
+
+    steps:
+      - name: Validate explicit private-handling confirmation
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ inputs.confirm_private_handling }}" != "true" ]]; then
+            echo "::error::Refusing to build: 'confirm_private_handling' was not checked. This repository is public and the resulting IPA artifact would be downloadable by any GitHub account. Re-run this workflow with that box checked only once you are ready to retrieve and privately handle the artifact - see README 'iOS build'."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        # actions/checkout v6.0.3 (same pinned SHA as ci.yml)
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+
+      - name: Record source commit metadata
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          short_sha="$(git rev-parse --short=7 HEAD)"
+          version_name="$(awk -F': ' '/^version:/ { split($2, a, "+"); gsub(/[[:space:]]/, "", a[1]); print a[1]; exit }' pubspec.yaml)"
+          build_number="$(awk -F': ' '/^version:/ { split($2, a, "+"); gsub(/[[:space:]]/, "", a[2]); print a[2]; exit }' pubspec.yaml)"
+          if [[ -z "$version_name" || -z "$build_number" ]]; then
+            echo "::error::Could not read version/build number from pubspec.yaml"
+            exit 1
+          fi
+          echo "short_sha=${short_sha}" >> "$GITHUB_OUTPUT"
+          echo "version_name=${version_name}" >> "$GITHUB_OUTPUT"
+          echo "build_number=${build_number}" >> "$GITHUB_OUTPUT"
+
+      - name: Select Xcode ${{ env.XCODE_VERSION }}
+        # maxim-lobanov/setup-xcode v1.7.0
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90
+        with:
+          xcode-version: ${{ env.XCODE_VERSION }}
+
+      - name: Setup Flutter
+        # subosito/flutter-action v2.9.1 (same pinned SHA as ci.yml)
+        uses: subosito/flutter-action@1508160852fb97248640997f7cfb38da241df0ba
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Flutter doctor
+        run: flutter doctor -v
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify localization is generated
+        run: flutter gen-l10n
+
+      - name: Analyze (non-regression gate, same as ci.yml)
+        run: flutter analyze
+
+      - name: Run tests (non-regression gate, same as ci.yml)
+        run: flutter test
+
+      - name: Build unsigned release iOS app (ARM64, physical device)
+        run: |
+          flutter build ios --release --no-codesign \
+            --dart-define=NOKI_ENV="${NOKI_ENV}" \
+            --dart-define=NOKI_API_BASE_URL="${NOKI_API_BASE_URL}"
+
+      - name: Package Payload/Runner.app into an .ipa
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          app_path="build/ios/iphoneos/Runner.app"
+          if [[ ! -d "$app_path" ]]; then
+            echo "::error::Expected unsigned app bundle not found at ${app_path}"
+            exit 1
+          fi
+
+          stage_dir="${RUNNER_TEMP}/ipa-package"
+          payload_dir="${stage_dir}/Payload"
+          mkdir -p "$payload_dir"
+          cp -R "$app_path" "$payload_dir/Runner.app"
+
+          version_name="${{ steps.meta.outputs.version_name }}"
+          build_number="${{ steps.meta.outputs.build_number }}"
+          short_sha="${{ steps.meta.outputs.short_sha }}"
+          ipa_name="NOKI-Driver-iOS.ipa"
+          out_ipa="${stage_dir}/${ipa_name}"
+
+          (cd "$stage_dir" && zip -rqX "$ipa_name" Payload)
+
+          echo "ipa_path=${out_ipa}" >> "$GITHUB_OUTPUT"
+          echo "stage_dir=${stage_dir}" >> "$GITHUB_OUTPUT"
+
+      - name: Verify IPA structure, bundle id, version and ARM64 architecture
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          meta_json="${RUNNER_TEMP}/ipa-verification.json"
+
+          python3 tool/verify_release_ipa.py \
+            --ipa "${{ steps.package.outputs.ipa_path }}" \
+            --expected-bundle-id "${EXPECTED_BUNDLE_ID}" \
+            --expected-version-name "${{ steps.meta.outputs.version_name }}" \
+            --expected-build-number "${{ steps.meta.outputs.build_number }}" \
+            --json-out "$meta_json"
+
+          (
+            cd "${{ steps.package.outputs.stage_dir }}"
+            sha256sum NOKI-Driver-iOS.ipa > NOKI-Driver-iOS.ipa.sha256
+          )
+
+          ipa_sha256="$(awk '{ print $1 }' "${{ steps.package.outputs.ipa_path }}.sha256")"
+          ipa_size="$(stat -f%z "${{ steps.package.outputs.ipa_path }}")"
+
+          {
+            echo "## NOKI Driver iOS - IPA de test non signe (ARM64)"
+            echo ""
+            echo "**ATTENTION : ce depot GitHub est public. Cet artefact sera telechargeable"
+            echo "par tout compte GitHub tant qu'il n'a pas ete recupere et supprime, ou que"
+            echo "le depot n'a pas ete rendu prive. Ne pas le partager publiquement.**"
+            echo ""
+            echo "| Champ | Valeur |"
+            echo "| :--- | :--- |"
+            echo "| Fichier | \`NOKI-Driver-iOS.ipa\` |"
+            echo "| Bundle identifier | \`${EXPECTED_BUNDLE_ID}\` |"
+            echo "| Version | \`${{ steps.meta.outputs.version_name }}\` (build \`${{ steps.meta.outputs.build_number }}\`) |"
+            echo "| Architecture | ARM64 (physique uniquement, aucune tranche simulateur) |"
+            echo "| Signature | **Aucune** (non signe - usage Sideloadly uniquement) |"
+            echo "| \`NOKI_ENV\` | \`${NOKI_ENV}\` |"
+            echo "| \`NOKI_API_BASE_URL\` | \`${NOKI_API_BASE_URL}\` |"
+            echo "| Commit source | \`${{ github.sha }}\` |"
+            echo "| Taille | \`${ipa_size}\` octets |"
+            echo "| SHA-256 | \`${ipa_sha256}\` |"
+            echo "| Retention artefact | 1 jour (minimisation volontaire de l'exposition) |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload unsigned IPA artifact (short retention - retrieve and delete promptly)
+        # actions/upload-artifact v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: NOKI-Driver-iOS-UNSIGNED-TEST-ONLY-${{ steps.meta.outputs.version_name }}-${{ steps.meta.outputs.short_sha }}
+          path: |
+            ${{ steps.package.outputs.stage_dir }}/NOKI-Driver-iOS.ipa
+            ${{ steps.package.outputs.stage_dir }}/NOKI-Driver-iOS.ipa.sha256
+          retention-days: 1
+          if-no-files-found: error
