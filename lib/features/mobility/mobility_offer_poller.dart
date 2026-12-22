@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/errors/app_failure.dart';
 import '../driver_context/driver_context_repository.dart';
 import '../work_feed/work_feed_repository.dart';
 import 'mobility_repository.dart';
@@ -105,6 +106,10 @@ class MobilityOfferPollerController {
       if (hasNewOffer) {
         _ref.invalidate(workFeedProvider(scope));
       }
+    } on AppFailure catch (failure) {
+      // This driver has no right to Mobility offers: asking again every few
+      // seconds cannot change that. Other failures are retried next tick.
+      if (failure.type == AppFailureType.forbidden) stop();
     } catch (_) {
       // A network error on one tick must never crash the screen or stop
       // future polling - swallow it and let the next tick retry.

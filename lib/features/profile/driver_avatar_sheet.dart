@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_providers.dart';
@@ -34,7 +35,18 @@ class _DriverAvatarSheetState extends ConsumerState<DriverAvatarSheet> {
   Future<void> _pick(DriverAvatarSource source) async {
     if (_busy) return;
     setState(() => _errorMessage = null);
-    final picked = await ref.read(driverAvatarPickerProvider).pick(source);
+    final PickedAvatarImage? picked;
+    try {
+      picked = await ref.read(driverAvatarPickerProvider).pick(source);
+    } on PlatformException {
+      // Camera or photo access refused, or no camera available.
+      if (mounted) {
+        setState(
+          () => _errorMessage = AppLocalizations.of(context).profileAvatarAccessDenied,
+        );
+      }
+      return;
+    }
     if (picked != null && mounted) {
       setState(() => _pendingImage = picked);
     }

@@ -243,20 +243,18 @@ class _MobilityOfferDetailScreenState
   bool _declining = false;
   AppFailure? _failure;
   Timer? _ticker;
-  Duration? _remaining;
+  DateTime? _expiresAt;
 
   @override
   void initState() {
     super.initState();
-    final expiresAt = widget.offer.expiresAt;
-    if (expiresAt != null) {
-      _remaining = expiresAt.difference(DateTime.now().toUtc());
-      _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-        final left = expiresAt.difference(DateTime.now().toUtc());
-        setState(() => _remaining = left);
-        if (left.isNegative) _ticker?.cancel();
-      });
-    }
+    // Only repaints while there is a real, unexpired deadline to count down.
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      final expiresAt = _expiresAt;
+      if (expiresAt == null) return;
+      setState(() {});
+      if (expiresAt.isBefore(DateTime.now().toUtc())) _ticker?.cancel();
+    });
     // Fires once per screen open -- never repeats while the offer stays
     // visible, so it is an alert, not an alarm.
     WidgetsBinding.instance.addPostFrameCallback((_) => _alertOnce());
@@ -302,10 +300,22 @@ class _MobilityOfferDetailScreenState
         ),
       );
     } on AppFailure catch (failure) {
+      _refreshAfterRejection(failure);
       if (mounted) setState(() => _failure = failure);
     } finally {
       if (mounted) setState(() => _accepting = false);
     }
+  }
+
+  /// The offer expired or was taken: the lists must stop showing it.
+  void _refreshAfterRejection(AppFailure failure) {
+    if (!mounted) return;
+    if (failure.type != AppFailureType.conflict &&
+        failure.type != AppFailureType.notFound) {
+      return;
+    }
+    ref.invalidate(mobilityOffersProvider(widget.scope));
+    ref.invalidate(workFeedProvider(widget.scope));
   }
 
   Future<void> _confirmAndDecline() async {
@@ -338,8 +348,13 @@ class _MobilityOfferDetailScreenState
       await ref.read(mobilityRepositoryProvider).declineOffer(widget.offer.id);
       ref.invalidate(mobilityOffersProvider(widget.scope));
       ref.invalidate(workFeedProvider(widget.scope));
-      if (mounted) Navigator.of(context).pop();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.mobilityOfferDeclinedMessage)),
+      );
+      Navigator.of(context).pop();
     } on AppFailure catch (failure) {
+      _refreshAfterRejection(failure);
       if (mounted) setState(() => _failure = failure);
     } finally {
       if (mounted) setState(() => _declining = false);
@@ -350,7 +365,22 @@ class _MobilityOfferDetailScreenState
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.nokiColors;
-    final offer = widget.offer;
+    // A work-feed card carries no expiry, payment method or net amount: take
+    // them from the offers list when the same offer is there.
+    var offer = widget.offer;
+    final listed = ref
+        .watch(mobilityOffersProvider(widget.scope))
+        .valueOrNull
+        ?.items
+        .where((candidate) => candidate.id == offer.id);
+    if (listed != null && listed.isNotEmpty) {
+      offer = MobilityOfferDetailViewModel.fromOffer(listed.first);
+    }
+    // Kept once known, so an offer dropping out of the list on expiry does
+    // not silently re-enable the buttons.
+    _expiresAt = offer.expiresAt ?? _expiresAt;
+    final remaining = _expiresAt?.difference(DateTime.now().toUtc());
+    final expired = remaining?.isNegative ?? false;
 
     final asyncPermission = ref.watch(locationPermissionStateProvider);
     final isGranted =
@@ -384,7 +414,7 @@ class _MobilityOfferDetailScreenState
             children: [
               Icon(
                 _offerServiceTypeIcon(offer.serviceType),
-                color: colors.actionPrimary,
+                color: colors.accentForeground,
                 size: 28,
               ),
               const SizedBox(width: AppSpacing.md),
@@ -394,7 +424,8 @@ class _MobilityOfferDetailScreenState
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
-              if (_remaining != null) _CountdownChip(remaining: _remaining!, l10n: l10n),
+              if (remaining != null)
+                _CountdownChip(remaining: remaining, l10n: l10n),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -486,7 +517,7 @@ class _MobilityOfferDetailScreenState
             children: [
               Expanded(
                 child: OutlinedButton(
-                  onPressed: (_accepting || _declining)
+                  onPressed: (_accepting || _declining || expired)
                       ? null
                       : _confirmAndDecline,
                   style: OutlinedButton.styleFrom(
@@ -509,7 +540,9 @@ class _MobilityOfferDetailScreenState
               Expanded(
                 flex: 2,
                 child: ElevatedButton(
-                  onPressed: (_accepting || _declining) ? null : _accept,
+                  onPressed: (_accepting || _declining || expired)
+                      ? null
+                      : _accept,
                   child: _accepting
                       ? SizedBox(
                           height: 18,

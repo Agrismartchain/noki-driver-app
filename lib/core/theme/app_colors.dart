@@ -188,4 +188,9 @@ class NokiColorScheme {
   final Color financeNegative;
   final Color financePending;
   final Color shadowColor;
+
+  /// Foreground for icons drawn directly on a surface. The brand yellow is
+  /// about 1.5:1 on a light surface, so light themes use the text ink there.
+  Color get accentForeground =>
+      surface.computeLuminance() > 0.5 ? textPrimary : actionPrimary;
 }

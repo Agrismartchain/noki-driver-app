@@ -2637,6 +2637,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get phoneVerificationDone;
+
+  /// No description provided for @loginRestoreSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume my session'**
+  String get loginRestoreSession;
+
+  /// No description provided for @availabilityLiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get availabilityLiveBadge;
+
+  /// No description provided for @availabilityNotApplicable.
+  ///
+  /// In en, this message translates to:
+  /// **'No Mobility status to set for this account.'**
+  String get availabilityNotApplicable;
+
+  /// No description provided for @availabilityManagedDuringRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Status is managed automatically during a ride.'**
+  String get availabilityManagedDuringRide;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// No description provided for @mobilityOfferDeclinedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer declined.'**
+  String get mobilityOfferDeclinedMessage;
+
+  /// No description provided for @rideCancelConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the ride?'**
+  String get rideCancelConfirmTitle;
+
+  /// No description provided for @rideCancelConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride is already accepted. Cancelling cannot be undone.'**
+  String get rideCancelConfirmBody;
+
+  /// No description provided for @rideCancelKeepCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the ride'**
+  String get rideCancelKeepCta;
+
+  /// No description provided for @profileAvatarAccessDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera or photo access was refused. Allow it in Settings.'**
+  String get profileAvatarAccessDenied;
+
+  /// No description provided for @workFeedStatusOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get workFeedStatusOffer;
+
+  /// No description provided for @backgroundGpsNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'NOKI Driver: tracking on'**
+  String get backgroundGpsNoticeTitle;
+
+  /// No description provided for @backgroundGpsNoticeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is shared during the current ride or delivery.'**
+  String get backgroundGpsNoticeText;
+
+  /// No description provided for @settingsBackgroundGpsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Background tracking'**
+  String get settingsBackgroundGpsTitle;
+
+  /// No description provided for @settingsBackgroundGpsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location while the app is in the background, only during a ride or delivery. Uses more battery.'**
+  String get settingsBackgroundGpsBody;
+
+  /// No description provided for @mapDriverMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position'**
+  String get mapDriverMarker;
+
+  /// No description provided for @mapPickupMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup point'**
+  String get mapPickupMarker;
+
+  /// No description provided for @mapDestinationMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get mapDestinationMarker;
 }
 
 class _AppLocalizationsDelegate

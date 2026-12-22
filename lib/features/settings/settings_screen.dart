@@ -18,6 +18,7 @@ import '../mobility/mobility_history_screen.dart';
 import '../phone_verification/phone_verification_screen.dart';
 import '../profile/driver_avatar_sheet.dart';
 import '../vehicles/vehicles_screen.dart';
+import '../../core/location/background_tracking.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -73,6 +74,21 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
+            if (ref.watch(backgroundTrackingSupportedProvider)) ...[
+              NokiSurfaceCard(
+                child: SwitchListTile(
+                  key: const Key('settings-background-gps-switch'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.settingsBackgroundGpsTitle),
+                  subtitle: Text(l10n.settingsBackgroundGpsBody),
+                  value: ref.watch(backgroundTrackingConsentProvider),
+                  onChanged: (value) => ref
+                      .read(backgroundTrackingConsentProvider.notifier)
+                      .setGranted(value),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+            ],
             NokiSurfaceCard(
               key: const Key('profile-alerts-card'),
               child: _AlertPreferencesCard(

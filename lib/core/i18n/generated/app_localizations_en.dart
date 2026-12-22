@@ -1408,4 +1408,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneVerificationDone => 'Done';
+
+  @override
+  String get loginRestoreSession => 'Resume my session';
+
+  @override
+  String get availabilityLiveBadge => 'LIVE';
+
+  @override
+  String get availabilityNotApplicable =>
+      'No Mobility status to set for this account.';
+
+  @override
+  String get availabilityManagedDuringRide =>
+      'Status is managed automatically during a ride.';
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get mobilityOfferDeclinedMessage => 'Offer declined.';
+
+  @override
+  String get rideCancelConfirmTitle => 'Cancel the ride?';
+
+  @override
+  String get rideCancelConfirmBody =>
+      'This ride is already accepted. Cancelling cannot be undone.';
+
+  @override
+  String get rideCancelKeepCta => 'Keep the ride';
+
+  @override
+  String get profileAvatarAccessDenied =>
+      'Camera or photo access was refused. Allow it in Settings.';
+
+  @override
+  String get workFeedStatusOffer => 'Offer';
+
+  @override
+  String get backgroundGpsNoticeTitle => 'NOKI Driver: tracking on';
+
+  @override
+  String get backgroundGpsNoticeText =>
+      'Your location is shared during the current ride or delivery.';
+
+  @override
+  String get settingsBackgroundGpsTitle => 'Background tracking';
+
+  @override
+  String get settingsBackgroundGpsBody =>
+      'Share my location while the app is in the background, only during a ride or delivery. Uses more battery.';
+
+  @override
+  String get mapDriverMarker => 'Your position';
+
+  @override
+  String get mapPickupMarker => 'Pickup point';
+
+  @override
+  String get mapDestinationMarker => 'Destination';
 }

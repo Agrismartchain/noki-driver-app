@@ -12,6 +12,26 @@ import '../../fixtures/test_harness.dart';
 const _scope = DriverScope(organizationId: 'org-1', countryCode: 'MA');
 
 void main() {
+  testWidgets('cancelling an accepted ride requires confirmation', (tester) async {
+    final client = FakeDriverApiClient()
+      ..mobilityRideByIdResponse = MobilityRideDetailDto.fromJson(sampleMobilityRide());
+
+    await pumpWithProviders(
+      tester,
+      const MobilityRideScreen(rideId: 'ride-1', scope: _scope),
+      overrides: [driverApiClientProvider.overrideWithValue(client)],
+    );
+
+    final cancel = find.widgetWithText(OutlinedButton, 'Cancel ride');
+    await tester.ensureVisible(cancel);
+    await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Keep the ride'));
+    await tester.pumpAndSettle();
+
+    expect(client.lastTransitionMobilityRideBody, isNull);
+  });
+
   testWidgets(
     'a DRIVER_ASSIGNED ride only offers "mark en route" and "cancel", never "complete"',
     (tester) async {

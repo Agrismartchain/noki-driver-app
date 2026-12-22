@@ -96,6 +96,7 @@ class AuthState {
     this.failure,
     this.mfaChallenge,
     this.pendingRecoveryCodes,
+    this.canRestoreSession = false,
   });
 
   const AuthState.initial() : this(status: AuthStatus.bootstrapping);
@@ -106,6 +107,10 @@ class AuthState {
   final AppFailure? failure;
   final MfaChallengeState? mfaChallenge;
   final PendingMfaSession? pendingRecoveryCodes;
+
+  /// Tokens are still stored but the session could not be validated (no
+  /// network, server error): it can be retried without a password.
+  final bool canRestoreSession;
 
   AuthState copyWith({
     AuthStatus? status,
@@ -129,6 +134,7 @@ class AuthState {
       pendingRecoveryCodes: clearPendingRecoveryCodes
           ? null
           : (pendingRecoveryCodes ?? this.pendingRecoveryCodes),
+      canRestoreSession: canRestoreSession,
     );
   }
 }

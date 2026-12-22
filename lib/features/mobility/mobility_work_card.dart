@@ -32,7 +32,7 @@ class MobilityWorkCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(_serviceTypeIcon(item.serviceType), color: colors.actionPrimary),
+          Icon(_serviceTypeIcon(item.serviceType), color: colors.accentForeground),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(

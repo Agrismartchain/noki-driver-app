@@ -6,6 +6,8 @@ import '../../core/errors/failure_localizer.dart';
 import '../../core/i18n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
+import '../availability/availability_repository.dart';
+import '../work_feed/work_feed_repository.dart';
 import '../driver_context/driver_context_repository.dart';
 import 'delivery_mission_detail_screen.dart';
 import 'delivery_qr_scan_screen.dart';
@@ -46,6 +48,11 @@ class _DeliveryQrEntryScreenState extends ConsumerState<DeliveryQrEntryScreen> {
     try {
       final mission = await ref.read(deliveryRepositoryProvider).scanQr(token);
       if (!mounted) return;
+      // The scan moves the mission out for delivery.
+      ref
+        ..invalidate(missionListByStatusProvider)
+        ..invalidate(availabilityProvider(widget.scope))
+        ..invalidate(workFeedProvider(widget.scope));
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
           builder: (_) => DeliveryMissionDetailScreen(

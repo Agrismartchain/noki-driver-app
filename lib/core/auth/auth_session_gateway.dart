@@ -6,8 +6,9 @@ abstract class AuthSessionGateway {
   Future<String?> currentAccessToken();
 
   /// Attempts one token refresh using the stored refresh token. Returns the
-  /// new access token on success, or null if refresh is not possible/failed
-  /// (in which case the caller must treat the session as expired).
+  /// new access token on success, or null if the backend rejected it (the
+  /// caller must treat the session as expired). Throws when the refresh could
+  /// not be completed (network, server): the session stays valid.
   Future<String?> refreshAccessToken();
 
   /// Called by the HTTP layer when a refresh attempt was rejected by the

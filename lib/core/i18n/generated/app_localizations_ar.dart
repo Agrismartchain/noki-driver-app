@@ -1395,4 +1395,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get phoneVerificationDone => 'تم';
+
+  @override
+  String get loginRestoreSession => 'استئناف جلستي';
+
+  @override
+  String get availabilityLiveBadge => 'مباشر';
+
+  @override
+  String get availabilityNotApplicable =>
+      'لا توجد حالة تنقل لضبطها في هذا الحساب.';
+
+  @override
+  String get availabilityManagedDuringRide =>
+      'تتم إدارة الحالة تلقائياً أثناء الرحلة.';
+
+  @override
+  String get commonRetry => 'إعادة المحاولة';
+
+  @override
+  String get mobilityOfferDeclinedMessage => 'تم رفض العرض.';
+
+  @override
+  String get rideCancelConfirmTitle => 'إلغاء الرحلة؟';
+
+  @override
+  String get rideCancelConfirmBody =>
+      'تم قبول هذه الرحلة بالفعل. لا يمكن التراجع عن الإلغاء.';
+
+  @override
+  String get rideCancelKeepCta => 'الاحتفاظ بالرحلة';
+
+  @override
+  String get profileAvatarAccessDenied =>
+      'تم رفض الوصول إلى الكاميرا أو الصور. اسمح به من الإعدادات.';
+
+  @override
+  String get workFeedStatusOffer => 'عرض';
+
+  @override
+  String get backgroundGpsNoticeTitle => 'NOKI Driver: التتبع مفعّل';
+
+  @override
+  String get backgroundGpsNoticeText =>
+      'تتم مشاركة موقعك أثناء الرحلة أو التوصيل الحالي.';
+
+  @override
+  String get settingsBackgroundGpsTitle => 'التتبع في الخلفية';
+
+  @override
+  String get settingsBackgroundGpsBody =>
+      'مشاركة موقعي عندما يكون التطبيق في الخلفية، فقط أثناء رحلة أو توصيل. يستهلك طاقة أكبر.';
+
+  @override
+  String get mapDriverMarker => 'موقعك';
+
+  @override
+  String get mapPickupMarker => 'نقطة الاستلام';
+
+  @override
+  String get mapDestinationMarker => 'الوجهة';
 }

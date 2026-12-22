@@ -32,7 +32,9 @@ void main() {
       );
 
       expect(find.text('Nadia Idrissi'), findsOneWidget);
-      expect(find.text('2026-08-01T10:00:00.000Z'), findsOneWidget);
+      // A readable local date, never the raw wire timestamp.
+      expect(find.text('2026-08-01T10:00:00.000Z'), findsNothing);
+      expect(find.textContaining('Aug 1, 2026'), findsOneWidget);
       expect(find.text('AMOUNT TO COLLECT'), findsOneWidget);
     },
   );

@@ -12,6 +12,7 @@ import '../../core/ui/noki_ui.dart';
 import '../driver_context/driver_context_repository.dart';
 import 'mobility_repository.dart';
 import 'mobility_ride_screen.dart';
+import '../../core/utils/format_timestamp.dart';
 
 class MobilityHistoryScreen extends ConsumerWidget {
   const MobilityHistoryScreen({super.key, required this.scope});
@@ -138,7 +139,7 @@ class _MobilityHistoryTile extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            ride.completedAt ?? ride.updatedAt,
+            formatTimestamp(context, ride.completedAt ?? ride.updatedAt),
             style: Theme.of(context).textTheme.bodySmall
                 ?.copyWith(color: colors.textMuted),
           ),

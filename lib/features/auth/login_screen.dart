@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/connectivity/connectivity_status.dart';
 import '../../core/errors/failure_localizer.dart';
 import '../../core/i18n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
@@ -52,6 +53,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    ref.listen(networkStatusProvider, (previous, next) {
+      if (previous?.valueOrNull == NetworkStatus.offline &&
+          next.valueOrNull == NetworkStatus.online) {
+        ref.read(authControllerProvider.notifier).retrySessionRestore();
+      }
+    });
     final authState = ref.watch(authControllerProvider);
     final isSubmitting = authState.status == AuthStatus.authenticating;
     final colors = context.nokiColors;
@@ -204,7 +211,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                             const SizedBox(height: AppSpacing.xs),
                             Align(
-                              alignment: Alignment.centerLeft,
+                              alignment: AlignmentDirectional.centerStart,
                               child: TextButton(
                                 onPressed: isSubmitting
                                     ? null
@@ -255,6 +262,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 localizeFailure(context, authState.failure!),
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(color: colors.danger),
+                              ),
+                            ],
+                            if (authState.canRestoreSession) ...[
+                              const SizedBox(height: AppSpacing.sm),
+                              OutlinedButton.icon(
+                                onPressed: isSubmitting
+                                    ? null
+                                    : () => ref
+                                          .read(authControllerProvider.notifier)
+                                          .retrySessionRestore(),
+                                icon: const Icon(Icons.refresh),
+                                label: Text(l10n.loginRestoreSession),
                               ),
                             ],
                             const SizedBox(height: AppSpacing.xl),

@@ -1,4 +1,5 @@
 import 'package:geolocator/geolocator.dart';
+import 'package:noki_driver_app/core/location/background_tracking.dart';
 import 'package:noki_driver_app/core/location/location_permission_state.dart';
 import 'package:noki_driver_app/core/location/location_repository.dart';
 
@@ -12,6 +13,8 @@ class FakeLocationRepository implements LocationRepository {
   bool openSettingsCalled = false;
   bool openLocationSettingsCalled = false;
   Position? position;
+  BackgroundNotice? lastBackground;
+  int streamRequests = 0;
 
   @override
   Future<LocationPermissionState> permissionState() async => state;
@@ -26,7 +29,12 @@ class FakeLocationRepository implements LocationRepository {
   Future<Position> currentPosition() async => position ?? _fixedPosition;
 
   @override
-  Stream<Position> positionStream({required int distanceFilterMeters}) {
+  Stream<Position> positionStream({
+    required int distanceFilterMeters,
+    BackgroundNotice? background,
+  }) {
+    lastBackground = background;
+    streamRequests++;
     return Stream.value(position ?? _fixedPosition);
   }
 

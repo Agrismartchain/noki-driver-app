@@ -14,6 +14,7 @@ import '../availability/availability_repository.dart';
 import '../driver_context/driver_context_repository.dart';
 import '../work_feed/work_feed_repository.dart';
 import 'cargo_summary_card.dart';
+import 'confirm_ride_cancellation.dart';
 import 'mobility_incidents_section.dart';
 import 'mobility_repository.dart';
 import 'mobility_ride_map_screen.dart';
@@ -43,6 +44,10 @@ class _MobilityRideScreenState extends ConsumerState<MobilityRideScreen> {
 
   Future<void> _transition(TransitionMobilityRideDtoStatus target) async {
     if (_pendingTransition != null) return;
+    if (target == TransitionMobilityRideDtoStatus.cancelled) {
+      if (!await confirmRideCancellation(context)) return;
+      if (!mounted || _pendingTransition != null) return;
+    }
     setState(() {
       _pendingTransition = target;
       _transitionFailure = null;
@@ -143,7 +148,7 @@ class _MobilityRideScreenState extends ConsumerState<MobilityRideScreen> {
             children: [
               Icon(
                 rideServiceTypeIcon(ride.serviceType),
-                color: colors.actionPrimary,
+                color: colors.accentForeground,
                 size: 28,
               ),
               const SizedBox(width: AppSpacing.md),

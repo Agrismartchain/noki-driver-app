@@ -290,6 +290,8 @@ is ever touched in a test.
   `NSCameraUsageDescription` (QR scan) and `NSPhotoLibraryUsageDescription`
   (profile photo gallery picker). No background-location, push-notification
   or other entitlement is present, and none should be added speculatively.
+- Background location is prepared but off and not validated on a device:
+  see [docs/BACKGROUND_GPS.md](docs/BACKGROUND_GPS.md).
 
 ## CI
 

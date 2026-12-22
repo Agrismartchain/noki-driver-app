@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/i18n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import 'map_point.dart';
 
@@ -14,8 +15,8 @@ Marker driverMarker(MapPoint point, NokiColorScheme colors) {
     point: LatLng(point.latitude, point.longitude),
     width: 40,
     height: 40,
-    child: Semantics(
-      label: 'Driver marker',
+    child: _LabelledMarker(
+      label: (l10n) => l10n?.mapDriverMarker ?? 'Driver marker',
       child: Container(
         key: const Key('noki-map-marker-driver'),
         decoration: BoxDecoration(
@@ -51,8 +52,8 @@ Marker pickupMarker(MapPoint point, NokiColorScheme colors) {
     width: 40,
     height: 52,
     alignment: Alignment.topCenter,
-    child: Semantics(
-      label: 'Pickup marker',
+    child: _LabelledMarker(
+      label: (l10n) => l10n?.mapPickupMarker ?? 'Pickup marker',
       child: SizedBox(
         key: const Key('noki-map-marker-pickup'),
         width: 40,
@@ -99,8 +100,8 @@ Marker dropoffMarker(MapPoint point, NokiColorScheme colors) {
     width: 40,
     height: 52,
     alignment: Alignment.topCenter,
-    child: Semantics(
-      label: 'Destination marker',
+    child: _LabelledMarker(
+      label: (l10n) => l10n?.mapDestinationMarker ?? 'Destination marker',
       child: SizedBox(
         key: const Key('noki-map-marker-dropoff'),
         width: 40,
@@ -139,4 +140,19 @@ Marker dropoffMarker(MapPoint point, NokiColorScheme colors) {
       ),
     ),
   );
+}
+
+/// Screen-reader label in the app's language. Markers are built outside any
+/// widget context, so the lookup happens here.
+class _LabelledMarker extends StatelessWidget {
+  const _LabelledMarker({required this.label, required this.child});
+
+  final String Function(AppLocalizations? l10n) label;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = Localizations.of<AppLocalizations>(context, AppLocalizations);
+    return Semantics(label: label(l10n), child: child);
+  }
 }

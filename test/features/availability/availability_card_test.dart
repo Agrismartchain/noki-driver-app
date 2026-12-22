@@ -93,4 +93,33 @@ void main() {
       expect(badge.tone, entry.value);
     });
   }
+
+  testWidgets('never offers "Busy" as a choice', (tester) async {
+    final client = FakeDriverApiClient()
+      ..availabilityResponse = DriverAvailabilityResponseDto.fromJson(sampleAvailability(mobilityStatus: 'AVAILABLE'));
+
+    await pumpWithProviders(
+      tester,
+      AvailabilityCard(scope: _scope),
+      overrides: [driverApiClientProvider.overrideWithValue(client)],
+    );
+
+    expect(find.byType(ChoiceChip), findsNWidgets(2));
+    expect(find.widgetWithText(ChoiceChip, 'Busy'), findsNothing);
+  });
+
+  testWidgets('offers no status choice without a Mobility profile', (tester) async {
+    final client = FakeDriverApiClient()
+      ..availabilityResponse = DriverAvailabilityResponseDto.fromJson(
+        sampleAvailability()..['mobilityAvailabilityStatus'] = null,
+      );
+
+    await pumpWithProviders(
+      tester,
+      AvailabilityCard(scope: _scope),
+      overrides: [driverApiClientProvider.overrideWithValue(client)],
+    );
+
+    expect(find.byType(ChoiceChip), findsNothing);
+  });
 }

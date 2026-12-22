@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/connectivity/connectivity_status.dart';
 import '../core/i18n/generated/app_localizations.dart';
 import '../core/location/gps_publisher.dart';
 import '../core/location/live_position_provider.dart';
@@ -9,13 +10,20 @@ import '../core/theme/app_spacing.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/motion.dart';
 import '../features/auth/auth_providers.dart';
+import '../features/availability/availability_repository.dart';
+import '../features/delivery/delivery_repository.dart';
 import '../features/driver_context/driver_context_repository.dart';
 import '../features/driver_context/home_screen.dart';
+import '../features/earnings/earnings_providers.dart';
 import '../features/earnings/earnings_screen.dart';
+import '../features/gamification/gamification_repository.dart';
 import '../features/gamification/goals_screen.dart';
 import '../features/mobility/mobility_offer_poller.dart';
+import '../features/mobility/mobility_repository.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/work_feed/work_feed_repository.dart';
 import '../features/work_feed/work_feed_screen.dart';
+import 'tracking_coordinator.dart';
 
 /// Bottom-navigation shell for the five operational sections: Home, Work
 /// (Courses), Earnings (Gains), Goals (Objectifs) and Profile. Uses standard
@@ -35,6 +43,23 @@ class HomeShell extends ConsumerStatefulWidget {
 class _HomeShellState extends ConsumerState<HomeShell>
     with WidgetsBindingObserver {
   int _index = 0;
+  bool _wasHidden = false;
+
+  /// Re-reads what may have changed while the app could not see it: after a
+  /// network loss or a spell in the background.
+  void _refreshOperationalData() {
+    ref
+      ..invalidate(availabilityProvider)
+      ..invalidate(currentRideProvider)
+      ..invalidate(rideByIdProvider)
+      ..invalidate(mobilityOffersProvider)
+      ..invalidate(missionListProvider)
+      ..invalidate(missionListByStatusProvider)
+      ..invalidate(missionDetailProvider)
+      ..invalidate(workFeedProvider)
+      ..invalidate(driverEarningsSnapshotProvider)
+      ..invalidate(gamificationSummaryProvider);
+  }
 
   @override
   void initState() {
@@ -48,7 +73,8 @@ class _HomeShellState extends ConsumerState<HomeShell>
     super.dispose();
   }
 
-  // GPS publishing and Mobility offer polling are foreground-only. When the
+  // Mobility offer polling is foreground-only, and so is GPS publishing unless
+  // background tracking is opted in during active work. When the
   // driver returns to the app (e.g. after toggling GPS or location permission
   // in Android Settings), we also re-read the location permission/service
   // state and live position stream so the Home map and GPS banner refresh
@@ -63,10 +89,13 @@ class _HomeShellState extends ConsumerState<HomeShell>
         ref.invalidate(livePositionProvider);
         publisher.resumeForForeground();
         offerPoller.resumeForForeground();
+        if (_wasHidden) _refreshOperationalData();
+        _wasHidden = false;
       case AppLifecycleState.paused:
       case AppLifecycleState.detached:
       case AppLifecycleState.inactive:
       case AppLifecycleState.hidden:
+        if (state != AppLifecycleState.inactive) _wasHidden = true;
         publisher.pauseForBackground();
         offerPoller.pauseForBackground();
     }
@@ -78,6 +107,13 @@ class _HomeShellState extends ConsumerState<HomeShell>
     final colors = context.nokiColors;
     final driverContext = ref.watch(authControllerProvider).driverContext;
     final scope = driverContext == null ? null : activeScopeFrom(driverContext);
+
+    ref.listen(networkStatusProvider, (previous, next) {
+      if (previous?.valueOrNull == NetworkStatus.offline &&
+          next.valueOrNull == NetworkStatus.online) {
+        _refreshOperationalData();
+      }
+    });
 
     final tabs = [
       HomeScreen(onOpenWork: () => setState(() => _index = 1)),
@@ -97,7 +133,10 @@ class _HomeShellState extends ConsumerState<HomeShell>
     ];
 
     return Scaffold(
-      body: IndexedStack(index: _index, children: tabs),
+      body: TrackingCoordinator(
+        scope: scope,
+        child: IndexedStack(index: _index, children: tabs),
+      ),
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(
           color: colors.surface,

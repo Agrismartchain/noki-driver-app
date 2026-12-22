@@ -41,7 +41,7 @@ class _AvailabilityCardState extends ConsumerState<AvailabilityCard> {
           .update(widget.scope, status);
       ref.invalidate(availabilityProvider(widget.scope));
     } on AppFailure catch (failure) {
-      setState(() => _updateFailure = failure);
+      if (mounted) setState(() => _updateFailure = failure);
     } finally {
       if (mounted) setState(() => _updating = false);
     }
@@ -64,33 +64,51 @@ class _AvailabilityCardState extends ConsumerState<AvailabilityCard> {
               Expanded(
                 child: Text(
                   l10n.availabilityTitle,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: colors.textPrimary,
-                  ),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(color: colors.textPrimary),
                 ),
               ),
-              const NokiBadge(
-                label: 'LIVE',
+              NokiBadge(
+                label: l10n.availabilityLiveBadge,
                 tone: NokiBadgeTone.primary,
                 icon: Icons.flash_on,
               ),
             ],
           ),
-            const SizedBox(height: AppSpacing.md),
-            asyncAvailability.when(
-              loading: () => const Padding(
-                padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
-                child: LinearProgressIndicator(),
-              ),
-              error: (error, _) => Text(
-                error is AppFailure
-                    ? localizeFailure(context, error)
-                    : l10n.errorUnknown,
-                style: TextStyle(color: colors.danger),
-              ),
-              data: (availability) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          const SizedBox(height: AppSpacing.md),
+          asyncAvailability.when(
+            loading: () => const Padding(
+              padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+              child: LinearProgressIndicator(),
+            ),
+            error: (error, _) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  error is AppFailure
+                      ? localizeFailure(context, error)
+                      : l10n.errorUnknown,
+                  style: TextStyle(color: colors.danger),
+                ),
+                TextButton(
+                  onPressed: () =>
+                      ref.invalidate(availabilityProvider(widget.scope)),
+                  child: Text(l10n.commonRetry),
+                ),
+              ],
+            ),
+            data: (availability) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // No Mobility profile: there is no status to show or
+                // change (the backend answers 404 to an update).
+                if (availability.mobilityAvailabilityStatus == null)
+                  Text(
+                    l10n.availabilityNotApplicable,
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: colors.textSecondary),
+                  )
+                else ...[
                   NokiBadge(
                     label: _summaryLabel(
                       l10n,
@@ -109,39 +127,51 @@ class _AvailabilityCardState extends ConsumerState<AvailabilityCard> {
                         : Icons.pause_circle,
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  _StatusSelector(
-                    current: availability.mobilityAvailabilityStatus,
-                    updating: _updating,
-                    onSelect: _setStatus,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: [
-                      NokiMetricPill(
-                        icon: Icons.local_shipping_outlined,
-                        label: l10n.availabilityActiveMissions(
-                          availability.activeDeliveryMissionCount.toInt(),
-                        ),
-                      ),
-                      NokiMetricPill(
-                        icon: Icons.local_taxi_outlined,
-                        label: l10n.availabilityActiveRides(
-                          availability.activeMobilityRideCount.toInt(),
-                        ),
-                      ),
-                      NokiMetricPill(
-                        icon: Icons.notifications_active_outlined,
-                        label: l10n.availabilityPendingOffers(
-                          availability.activeMobilityOfferCount.toInt(),
-                        ),
-                      ),
-                    ],
-                  ),
+                  // BUSY is owned by the backend while a ride is running.
+                  if (availability.mobilityAvailabilityStatus ==
+                          DriverAvailabilityResponseDtoMobilityAvailabilityStatus
+                              .busy &&
+                      availability.activeMobilityRideCount > 0)
+                    Text(
+                      l10n.availabilityManagedDuringRide,
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colors.textSecondary),
+                    )
+                  else
+                    _StatusSelector(
+                      current: availability.mobilityAvailabilityStatus,
+                      updating: _updating,
+                      onSelect: _setStatus,
+                    ),
                 ],
-              ),
+                const SizedBox(height: AppSpacing.md),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    NokiMetricPill(
+                      icon: Icons.local_shipping_outlined,
+                      label: l10n.availabilityActiveMissions(
+                        availability.activeDeliveryMissionCount.toInt(),
+                      ),
+                    ),
+                    NokiMetricPill(
+                      icon: Icons.local_taxi_outlined,
+                      label: l10n.availabilityActiveRides(
+                        availability.activeMobilityRideCount.toInt(),
+                      ),
+                    ),
+                    NokiMetricPill(
+                      icon: Icons.notifications_active_outlined,
+                      label: l10n.availabilityPendingOffers(
+                        availability.activeMobilityOfferCount.toInt(),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
+          ),
           if (_updateFailure != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
@@ -170,6 +200,8 @@ class _StatusSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // No "busy" choice: the backend sets it itself when a ride is accepted,
+    // and setting it by hand would hide the driver from dispatch with no ride.
     final options = [
       (
         DriverAvailabilityResponseDtoMobilityAvailabilityStatus.offline,
@@ -180,11 +212,6 @@ class _StatusSelector extends StatelessWidget {
         DriverAvailabilityResponseDtoMobilityAvailabilityStatus.available,
         UpdateDriverAvailabilityDtoAvailabilityStatus.available,
         l10n.availabilityStatusAvailable,
-      ),
-      (
-        DriverAvailabilityResponseDtoMobilityAvailabilityStatus.busy,
-        UpdateDriverAvailabilityDtoAvailabilityStatus.busy,
-        l10n.availabilityStatusBusy,
       ),
     ];
 

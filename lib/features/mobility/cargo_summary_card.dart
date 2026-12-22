@@ -32,7 +32,7 @@ class CargoSummaryCard extends StatelessWidget {
               children: [
                 Icon(
                   Icons.local_shipping_outlined,
-                  color: colors.actionPrimary,
+                  color: colors.accentForeground,
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Text(

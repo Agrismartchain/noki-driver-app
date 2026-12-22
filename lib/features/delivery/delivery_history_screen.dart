@@ -13,6 +13,7 @@ import '../driver_context/driver_context_repository.dart';
 import 'delivery_mission_detail_screen.dart';
 import 'delivery_repository.dart';
 import 'delivery_status_presentation.dart';
+import '../../core/utils/format_timestamp.dart';
 
 /// Completed-Delivery history (mandate §42). Reuses the already-wired
 /// `listOwnMissions` with a `status=DELIVERED` filter - no new endpoint.
@@ -156,7 +157,7 @@ class _HistoryTile extends StatelessWidget {
           if (mission.deliveredAt != null) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
-              mission.deliveredAt!,
+              formatTimestamp(context, mission.deliveredAt!),
               style: Theme.of(context).textTheme.bodySmall
                   ?.copyWith(color: colors.textMuted),
             ),

@@ -26,6 +26,42 @@ ProviderContainer _buildContainer(FakeDriverApiClient client, FakeSecureSessionS
 Future<void> _settle() => Future<void>.delayed(Duration.zero);
 
 void main() {
+  group('AuthController network resilience', () {
+    test('a cold start without network keeps tokens and can be retried', () async {
+      final client = FakeDriverApiClient()..driverContextFailure = const AppFailure(AppFailureType.network);
+      final storage = FakeSecureSessionStorage();
+      await storage.writeAccessToken('access-1');
+      await storage.writeRefreshToken('refresh-1');
+      final container = _buildContainer(client, storage);
+      container.read(authControllerProvider);
+      await _settle();
+
+      expect(container.read(authControllerProvider).canRestoreSession, isTrue);
+      expect(await storage.readRefreshToken(), 'refresh-1');
+
+      client
+        ..driverContextFailure = null
+        ..driverContextResponse = DriverContextResponseDto.fromJson(sampleDriverContext());
+      await container.read(authControllerProvider.notifier).retrySessionRestore();
+
+      expect(container.read(authControllerProvider).status, AuthStatus.authenticated);
+    });
+
+    test('token refresh: a network failure throws, a rejection returns null', () async {
+      final client = FakeDriverApiClient()..refreshFailure = const AppFailure(AppFailureType.network);
+      final storage = FakeSecureSessionStorage();
+      await storage.writeRefreshToken('refresh-1');
+      final container = _buildContainer(client, storage);
+      final controller = container.read(authControllerProvider.notifier);
+      await _settle();
+
+      await expectLater(controller.refreshAccessToken(), throwsA(isA<AppFailure>()));
+
+      client.refreshFailure = const AppFailure(AppFailureType.unauthenticated);
+      expect(await controller.refreshAccessToken(), isNull);
+    });
+  });
+
   group('AuthController bootstrap (session restore)', () {
     test('no stored tokens -> unauthenticated, no API call made', () async {
       final client = FakeDriverApiClient();

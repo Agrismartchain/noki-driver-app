@@ -1423,4 +1423,64 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get phoneVerificationDone => 'Terminé';
+
+  @override
+  String get loginRestoreSession => 'Reprendre ma session';
+
+  @override
+  String get availabilityLiveBadge => 'DIRECT';
+
+  @override
+  String get availabilityNotApplicable =>
+      'Aucun statut Mobility à régler pour ce compte.';
+
+  @override
+  String get availabilityManagedDuringRide =>
+      'Statut géré automatiquement pendant la course.';
+
+  @override
+  String get commonRetry => 'Réessayer';
+
+  @override
+  String get mobilityOfferDeclinedMessage => 'Proposition refusée.';
+
+  @override
+  String get rideCancelConfirmTitle => 'Annuler la course ?';
+
+  @override
+  String get rideCancelConfirmBody =>
+      'Cette course est déjà acceptée. L’annulation est définitive.';
+
+  @override
+  String get rideCancelKeepCta => 'Garder la course';
+
+  @override
+  String get profileAvatarAccessDenied =>
+      'Accès à l’appareil photo ou aux photos refusé. Autorisez-le dans les réglages.';
+
+  @override
+  String get workFeedStatusOffer => 'Proposition';
+
+  @override
+  String get backgroundGpsNoticeTitle => 'NOKI Driver : suivi actif';
+
+  @override
+  String get backgroundGpsNoticeText =>
+      'Votre position est partagée pendant la course ou la livraison en cours.';
+
+  @override
+  String get settingsBackgroundGpsTitle => 'Suivi en arrière-plan';
+
+  @override
+  String get settingsBackgroundGpsBody =>
+      'Partager ma position quand l’application est en arrière-plan, uniquement pendant une course ou une livraison. Consomme davantage de batterie.';
+
+  @override
+  String get mapDriverMarker => 'Votre position';
+
+  @override
+  String get mapPickupMarker => 'Point de retrait';
+
+  @override
+  String get mapDestinationMarker => 'Destination';
 }

@@ -68,7 +68,7 @@ class _DeliveryMissionMapScreenState
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final publisher = ref.read(gpsPublisherControllerProvider);
-      publisher.updateContext(
+      publisher.focus(
         DriverTrackingContext(
           scope: widget.scope,
           activeMissionId: widget.missionId,
@@ -80,10 +80,8 @@ class _DeliveryMissionMapScreenState
 
   @override
   void dispose() {
-    // Leaving the active-work screen: fall back to idle tracking under the
-    // driver's last-known availability rather than an active-work cadence
-    // that no longer applies.
-    _publisher?.updateContext(DriverTrackingContext(scope: widget.scope));
+    // Leaving the screen hands tracking back to the ambient context.
+    _publisher?.clearFocus();
     super.dispose();
   }
 
@@ -106,7 +104,10 @@ class _DeliveryMissionMapScreenState
     ref.listen(missionDetailProvider(widget.missionId), (previous, next) {
       final status = next.valueOrNull?.status;
       if (status != null && _isTerminalMissionStatus(status)) {
-        _publisher?.updateContext(DriverTrackingContext(scope: widget.scope));
+        _publisher?.clearFocus();
+        ref.invalidate(
+          missionListByStatusProvider((widget.scope, 'OUT_FOR_DELIVERY')),
+        );
       }
     });
 

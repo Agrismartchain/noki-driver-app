@@ -45,6 +45,10 @@ class _AuthInterceptor extends Interceptor {
 
   Future<String?>? _refreshInFlight;
 
+  /// Marks a request already replayed after a refresh, so a second 401 is
+  /// returned to the caller instead of looping.
+  static const _retriedKey = 'noki.retriedAfterRefresh';
+
   static const _noAuthPaths = [
     '/v1/auth/login',
     '/v1/auth/refresh',
@@ -79,11 +83,26 @@ class _AuthInterceptor extends Interceptor {
     final response = err.response;
     final requestPath = err.requestOptions.path;
 
-    if (response?.statusCode == 401 && !_isAuthExempt(requestPath)) {
+    if (response?.statusCode == 401 &&
+        !_isAuthExempt(requestPath) &&
+        err.requestOptions.extra[_retriedKey] != true) {
       _refreshInFlight ??= sessionGateway.refreshAccessToken().whenComplete(() {
         _refreshInFlight = null;
       });
-      final newToken = await _refreshInFlight;
+      final String? newToken;
+      try {
+        newToken = await _refreshInFlight;
+      } catch (_) {
+        // The refresh could not be completed (no network, server down): keep
+        // the session and report a connectivity error for this request.
+        handler.next(
+          DioException(
+            requestOptions: err.requestOptions,
+            type: DioExceptionType.connectionError,
+          ),
+        );
+        return;
+      }
 
       if (newToken == null) {
         await sessionGateway.onSessionExpired();
@@ -92,6 +111,7 @@ class _AuthInterceptor extends Interceptor {
       }
 
       final retryOptions = err.requestOptions;
+      retryOptions.extra[_retriedKey] = true;
       retryOptions.headers['Authorization'] = 'Bearer $newToken';
       try {
         final retryResponse = await dio.fetch(retryOptions);

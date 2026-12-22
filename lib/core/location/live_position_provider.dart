@@ -9,5 +9,7 @@ import 'location_repository.dart';
 /// the server per [GpsPublishPolicy]). A tighter 5m filter than any publish
 /// cadence is fine here - this never touches the network.
 final livePositionProvider = StreamProvider.autoDispose<Position>((ref) {
-  return ref.watch(locationRepositoryProvider).positionStream(distanceFilterMeters: 5);
+  return ref
+      .watch(locationRepositoryProvider)
+      .positionStream(distanceFilterMeters: 5);
 });

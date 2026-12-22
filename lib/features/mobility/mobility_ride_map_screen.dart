@@ -25,6 +25,7 @@ import '../map/map_view.dart';
 import '../navigation/navigation_route_controller.dart';
 import '../navigation/navigation_status_chips.dart';
 import '../work_feed/work_feed_repository.dart';
+import 'confirm_ride_cancellation.dart';
 import 'mobility_repository.dart';
 import 'mobility_status_presentation.dart';
 
@@ -66,7 +67,7 @@ class _MobilityRideMapScreenState extends ConsumerState<MobilityRideMapScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final publisher = ref.read(gpsPublisherControllerProvider);
-      publisher.updateContext(
+      publisher.focus(
         DriverTrackingContext(scope: widget.scope, activeRideId: widget.rideId),
       );
       _publisher = publisher;
@@ -75,12 +76,16 @@ class _MobilityRideMapScreenState extends ConsumerState<MobilityRideMapScreen> {
 
   @override
   void dispose() {
-    _publisher?.updateContext(DriverTrackingContext(scope: widget.scope));
+    _publisher?.clearFocus();
     super.dispose();
   }
 
   Future<void> _transition(TransitionMobilityRideDtoStatus target) async {
     if (_pendingTransition != null) return;
+    if (target == TransitionMobilityRideDtoStatus.cancelled) {
+      if (!await confirmRideCancellation(context)) return;
+      if (!mounted || _pendingTransition != null) return;
+    }
     setState(() {
       _pendingTransition = target;
       _transitionFailure = null;

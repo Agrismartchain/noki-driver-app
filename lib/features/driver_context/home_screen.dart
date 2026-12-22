@@ -8,8 +8,6 @@ import '../../core/connectivity/offline_banner.dart';
 import '../../core/errors/app_failure.dart';
 import '../../core/errors/error_view.dart';
 import '../../core/i18n/generated/app_localizations.dart';
-import '../../core/location/gps_publish_policy.dart';
-import '../../core/location/gps_publisher.dart';
 import '../../core/location/live_position_provider.dart';
 import '../../core/location/location_permission_state.dart';
 import '../../core/location/location_repository.dart';
@@ -31,6 +29,9 @@ import '../mobility/mobility_ride_screen.dart';
 import '../vehicles/vehicles_screen.dart';
 import '../work_feed/work_feed_repository.dart';
 import 'driver_context_repository.dart';
+import '../delivery/delivery_status_presentation.dart';
+import '../mobility/mobility_status_presentation.dart';
+import '../../core/theme/app_colors.dart';
 
 /// Known country/city fallback coordinates used only to frame the embedded
 /// Home map over the driver's real operating service zone before a live GPS
@@ -776,9 +777,8 @@ class _InfoRow extends StatelessWidget {
 }
 
 /// One tap back into whatever active Delivery/Ride the driver already has, or,
-/// when idle, a compact tracking-status line. Also keeps
-/// [GpsPublisherController]'s idle tracking context in sync with the driver's
-/// current availability while Home is the active screen.
+/// when idle, a compact tracking-status line. GPS tracking itself is driven by
+/// `TrackingCoordinator`, not by this card.
 class _ActiveWorkAndTrackingCard extends ConsumerWidget {
   const _ActiveWorkAndTrackingCard({required this.scope});
 
@@ -793,23 +793,6 @@ class _ActiveWorkAndTrackingCard extends ConsumerWidget {
       loading: () => const SizedBox.shrink(),
       error: (_, _) => const SizedBox.shrink(),
       data: (availability) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          ref
-              .read(gpsPublisherControllerProvider)
-              .updateContext(
-                DriverTrackingContext(
-                  scope: scope,
-                  deliveryAvailable:
-                      availability.deliveryStatus ==
-                      DriverAvailabilityResponseDtoDeliveryStatus.active,
-                  mobilityAvailable:
-                      availability.mobilityAvailabilityStatus ==
-                      DriverAvailabilityResponseDtoMobilityAvailabilityStatus
-                          .available,
-                ),
-              );
-        });
-
         if (currentRide != null || availability.activeMobilityRideCount > 0) {
           return _ContinueRideTile(scope: scope);
         }
@@ -1001,11 +984,33 @@ class _WorkFeedSummaryCard extends ConsumerWidget {
             data: (feed) => _StatRow(
               icon: Icons.inbox_outlined,
               label: l10n.homeWorkFeedSummaryCount(feed.total.toInt()),
-              value: feed.items.isEmpty ? '--' : feed.items.first.status,
+              value: feed.items.isEmpty
+                  ? '--'
+                  : _workFeedStatusLabel(l10n, context.nokiColors, feed.items.first),
             ),
           ),
         ],
       ),
     );
   }
+}
+
+String _workFeedStatusLabel(
+  AppLocalizations l10n,
+  NokiColorScheme colors,
+  DriverWorkFeedItemDto item,
+) {
+  if (item.sourceDomain == 'MOBILITY_OFFER') return l10n.workFeedStatusOffer;
+  if (item.workType == DriverWorkFeedItemDtoWorkType.delivery) {
+    return missionStatusPresentation(
+      l10n,
+      colors,
+      DriverMissionResponseDtoStatus.fromJson(item.status),
+    ).$1;
+  }
+  return rideStatusPresentation(
+    l10n,
+    colors,
+    MobilityRideDetailDtoStatus.fromJson(item.status),
+  ).$1;
 }

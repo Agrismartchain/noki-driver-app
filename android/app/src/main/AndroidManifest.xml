@@ -14,7 +14,10 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <!-- No cloud backup: session tokens are bound to this device's keystore
+         and must not be copied elsewhere. -->
     <application
+        android:allowBackup="false"
         android:label="NOKI Driver"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

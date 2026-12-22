@@ -6,6 +6,8 @@ import '../../core/api/generated/driver_models.generated.dart';
 import '../../core/api/mfa/mfa_models.dart';
 import '../../core/auth/auth_session_gateway.dart';
 import '../../core/errors/app_failure.dart';
+import '../../core/location/background_tracking.dart';
+import '../../core/location/gps_publisher.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/routing/app_router.dart';
 import '../../core/storage/secure_session_storage.dart';
@@ -89,8 +91,17 @@ class AuthController extends Notifier<AuthState> implements AuthSessionGateway {
   }
 
   Future<void> _bootstrap() async {
-    final accessToken = await _storage.readAccessToken();
-    final refreshToken = await _storage.readRefreshToken();
+    final String? accessToken;
+    final String? refreshToken;
+    try {
+      accessToken = await _storage.readAccessToken().timeout(_storageTimeout);
+      refreshToken = await _storage.readRefreshToken().timeout(_storageTimeout);
+    } catch (error) {
+      // An unreadable keystore must not leave the driver on the splash.
+      AppLogger.warning('Session storage unreadable', data: {'errorType': error.runtimeType.toString()});
+      state = const AuthState(status: AuthStatus.unauthenticated);
+      return;
+    }
 
     if (accessToken == null && refreshToken == null) {
       state = const AuthState(status: AuthStatus.unauthenticated);
@@ -98,7 +109,18 @@ class AuthController extends Notifier<AuthState> implements AuthSessionGateway {
     }
 
     _cachedAccessToken = accessToken;
+    await _restoreSession();
+  }
 
+  /// Retries restoring a stored session after a transient failure (typically a
+  /// cold start without network), so the driver does not have to sign in again.
+  Future<void> retrySessionRestore() async {
+    if (!state.canRestoreSession || state.status != AuthStatus.unauthenticated) return;
+    state = state.copyWith(status: AuthStatus.authenticating, clearFailure: true);
+    await _restoreSession();
+  }
+
+  Future<void> _restoreSession() async {
     try {
       final context = await _apiClient.driverContext();
       state = _resolveRoleGuard(context);
@@ -113,8 +135,19 @@ class AuthController extends Notifier<AuthState> implements AuthSessionGateway {
         // operational screens, but do not destroy the stored session either
         // - the user can retry from the login screen.
         AppLogger.warning('Session restore failed transiently', data: {'type': failure.type.name});
-        state = AuthState(status: AuthStatus.unauthenticated, failure: failure);
+        state = AuthState(
+          status: AuthStatus.unauthenticated,
+          failure: failure,
+          canRestoreSession: true,
+        );
       }
+    } catch (error) {
+      AppLogger.warning('Session restore failed unexpectedly', data: {'errorType': error.runtimeType.toString()});
+      state = const AuthState(
+        status: AuthStatus.unauthenticated,
+        failure: AppFailure(AppFailureType.unknown),
+        canRestoreSession: true,
+      );
     }
   }
 
@@ -332,6 +365,13 @@ class AuthController extends Notifier<AuthState> implements AuthSessionGateway {
   }
 
   Future<void> logout() async {
+    // Tracking stops and the opt-in is withdrawn before anything can fail.
+    ref.read(gpsPublisherControllerProvider).stop();
+    try {
+      await ref.read(backgroundTrackingConsentProvider.notifier).setGranted(false);
+    } catch (error) {
+      AppLogger.warning('Could not reset tracking consent', data: {'errorType': error.runtimeType.toString()});
+    }
     try {
       await _apiClient.logout();
     } on AppFailure catch (failure) {
@@ -377,13 +417,21 @@ class AuthController extends Notifier<AuthState> implements AuthSessionGateway {
         accessTokenExpiresIn: tokens.accessTokenExpiresIn,
       );
       return tokens.accessToken;
-    } on AppFailure {
-      return null;
+    } on AppFailure catch (failure) {
+      // Only an explicit rejection ends the session. A network or server
+      // failure says nothing about the refresh token, so it is rethrown.
+      if (failure.type == AppFailureType.unauthenticated ||
+          failure.type == AppFailureType.forbidden ||
+          failure.type == AppFailureType.validation) {
+        return null;
+      }
+      rethrow;
     }
   }
 
   @override
   Future<void> onSessionExpired() async {
+    ref.read(gpsPublisherControllerProvider).stop();
     await _storage.clear();
     _cachedAccessToken = null;
     state = const AuthState(status: AuthStatus.unauthenticated);
